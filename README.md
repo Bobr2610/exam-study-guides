@@ -6,9 +6,12 @@
 
 ## Сборка
 
-Требуется TeX Live с XeLaTeX, TikZ/PGF и шрифтами Liberation Serif, Liberation Sans и DejaVu Sans Mono. В каталоге нужного предмета выполните:
+Требуется MiKTeX или TeX Live с XeLaTeX и TikZ/PGF. Шрифты входят в `fonts/`; устанавливать их в систему не нужно. В Windows включите автоматическую установку недостающих пакетов в MiKTeX Console.
 
-```sh
-xelatex -halt-on-error main.tex
-xelatex -halt-on-error main.tex
+В PowerShell или CMD откройте каталог нужного предмета и выполните:
+
+```powershell
+cmd /c "xelatex -halt-on-error main.tex && xelatex -halt-on-error main.tex && xelatex -halt-on-error main.tex"
 ```
+
+Три прохода выполняются одной командой, без Perl; последний стабилизирует номера страниц в оглавлении. Результат — `main.pdf`.
