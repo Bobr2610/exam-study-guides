@@ -1,8 +1,0 @@
-{
-  "createProcedure": "CREATE PROCEDURE add_stock(p_product_id integer, delta integer)\nLANGUAGE plpgsql AS $$\nBEGIN\n  IF delta IS NULL OR delta <= 0 THEN\n    RAISE EXCEPTION 'positive quantity required';\n  END IF;\n  UPDATE product SET stock = stock + delta WHERE product_id = p_product_id;\n  IF NOT FOUND THEN RAISE EXCEPTION 'unknown product'; END IF;\nEND; $$;",
-  "createTrigger": "CREATE TABLE price_log (\n  product_id integer, old_price numeric, new_price numeric\n);\nCREATE FUNCTION log_price() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  INSERT INTO price_log VALUES\n    (NEW.product_id, OLD.price, NEW.price);\n  RETURN NEW;\nEND; $$;\nCREATE TRIGGER price_changed\nAFTER UPDATE OF price ON product FOR EACH ROW\nWHEN (OLD.price IS DISTINCT FROM NEW.price)\nEXECUTE FUNCTION log_price();",
-  "createIndex": "CREATE INDEX new_orders_by_customer\nON orders (customer_id, ordered_on)\nWHERE status = 'NEW';",
-  "stock": "UPDATE product SET stock = stock - 1\nWHERE product_id = 30 AND stock >= 1\nRETURNING product_id, stock;",
-  "productDDL": "CREATE TABLE product (\n  product_id integer PRIMARY KEY,\n  name text NOT NULL,\n  price numeric(12,2) NOT NULL CHECK (price >= 0),\n  stock integer NOT NULL DEFAULT 0 CHECK (stock >= 0),\n  attrs jsonb NOT NULL DEFAULT '{}'::jsonb\n);",
-  "lineDDL": "CREATE TABLE order_item (\n  order_id integer NOT NULL REFERENCES orders ON DELETE CASCADE,\n  product_id integer NOT NULL REFERENCES product,\n  qty integer NOT NULL CHECK (qty > 0),\n  unit_price numeric(12,2) NOT NULL CHECK (unit_price >= 0),\n  PRIMARY KEY (order_id, product_id)\n);"
-}

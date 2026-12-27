@@ -1,22 +1,21 @@
-# Подготовка к письменным экзаменам
+# Подготовка к экзаменам
 
-Три самостоятельных пособия в LaTeX. Каждый предмет находится в своём каталоге, содержит полный исходник, файлы отдельных вопросов, векторные иллюстрации и карту источников. Исходные учебники и лекции не включены.
-
-| Предмет | Исходники | Редакция |
-| --- | --- | --- |
-| Машинное обучение | [`machine-learning/`](machine-learning/) | v8 · 26 вопросов |
-| Базы данных | [`databases/`](databases/) | v5 PDF / v6 TeX · 30 вопросов |
-| Основы криптографии | [`cryptography/`](cryptography/) | v10 · 12 тем, включая доказательство Гаусса по конспекту |
+- [`machine-learning`](machine-learning/) — машинное обучение
+- [`databases`](databases/) — базы данных
+- [`cryptography`](cryptography/) — основы криптографии
 
 ## Сборка
 
-В соответствующем каталоге запустить XeLaTeX дважды:
+Требуется TeX Live с XeLaTeX, TikZ/PGF и шрифтами Liberation Serif, Liberation Sans и DejaVu Sans Mono. В каталоге нужного предмета выполните:
 
 ```sh
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -halt-on-error main.tex
+xelatex -halt-on-error main.tex
 ```
 
-Для всех трёх книг требуются TeX Live, кириллические шрифты из пакета Liberation и TikZ/PGF. Файлы `README.md` в каждом каталоге описывают структуру, проверки и дополнительные требования. Для ML также можно собрать вариант без рисунков в соответствии с инструкцией в его README.
+Для МЛ без рисунков:
 
-Изменяйте отдельные `.tex`-файлы вопросов или тем; `main.tex` собирает книгу в официальном порядке. Сохраняйте подробные комментарии с источниками. Тренировочные билеты и задачи — учебные примеры, не предсказание реального экзамена. Тема 11 по криптографии раскрыта частично.
+```sh
+xelatex -halt-on-error -jobname=main-text '\def\mltextonly{1}\input{main.tex}'
+xelatex -halt-on-error -jobname=main-text '\def\mltextonly{1}\input{main.tex}'
+```

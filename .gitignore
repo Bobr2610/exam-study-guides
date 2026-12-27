@@ -12,3 +12,5 @@
 **/build/
 **/__pycache__/
 **/.DS_Store
+
+**/main-text.pdf
