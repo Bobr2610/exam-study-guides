@@ -1,0 +1,156 @@
+[
+  {
+    "key": 0,
+    "name": "КМО_Вопросы_к_экзамену_2026.pdf",
+    "library_id": "libfile_fde3_f-375f47efbf588191888960ccd058b319_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 2,
+    "sha256": "404e922a8938b7ac18f2946a29e0940906f807ac3d78906a05c745e879ec3519"
+  },
+  {
+    "key": 1,
+    "name": "Vvedenie_v_mashinnoe_obuchenie_s_pomoschyu_Python_260314_233244.pdf",
+    "library_id": "libfile_fde3_f-862358c08e048191a145a8241c0d79b0_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 393,
+    "sha256": "7cfde7a41870de6a1bdb9bf565abb94a91eca61440a9cffe5ddcb06eb30f2eb2"
+  },
+  {
+    "key": 2,
+    "name": "КМО ЛК 1.pdf",
+    "library_id": "libfile_fde3_f-6b0960017fb88191b1a0508122157714_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 45,
+    "sha256": "1cccf69d95523d632f6532fe4265642c25b8a0e6fd99a37703148ee964815ede"
+  },
+  {
+    "key": 3,
+    "name": "КМО ЛК 2.pdf",
+    "library_id": "libfile_fde3_f-08ea2e66fa9481918453eca139fa0f43_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 33,
+    "sha256": "2f977dfaceea990538f9b4d6410713ebb8b613860f8fa9bc0445b2c351303ffc"
+  },
+  {
+    "key": 4,
+    "name": "КМО ЛК 2_2.pdf",
+    "library_id": "libfile_fde3_f-9b4fc68067748191914a35d6e9b040e7_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 17,
+    "sha256": "26a47e4d23c2d2860a5db29b9f4619993d78e94f7a578f13a4a9a15c149926e7"
+  },
+  {
+    "key": 5,
+    "name": "КМО ЛК 3.pdf",
+    "library_id": "libfile_fde3_f-c31c7e21bfc081919dc9703c669aa908_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 30,
+    "sha256": "4fbb4da5a12be5e7645617c73e17ddcba5ed8203483125fcaf75621d9552950c"
+  },
+  {
+    "key": 6,
+    "name": "КМО ЛК 4.pdf",
+    "library_id": "libfile_fde3_f-e12c6f023254819198beb76d84b8b27e_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 37,
+    "sha256": "1ac6c24caa980943e0b446a8c70855f6a9585e7d2c1339c87a7212af18e218b4"
+  },
+  {
+    "key": 7,
+    "name": "КМО ЛК 7-8.pdf",
+    "library_id": "libfile_fde3_f-3e9531ba5b5481919a5797f25c2e0d35_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 51,
+    "sha256": "74c6810574a479f4fe0756ce87855ef67c4aa05557108e4c13742a4cc12c22ea"
+  },
+  {
+    "key": 8,
+    "name": "КМО_ЛК_Кластеризация_и_понижение_размерности.pdf",
+    "library_id": "libfile_fde3_f-41d7ac5cce50819191ad77a84ba2ca08_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": 78,
+    "sha256": "fe98e6eab9e013973997ce6d6a27837a9dd14f6a52f290bbe76135aae2ee5184"
+  },
+  {
+    "key": 9,
+    "name": "Boosting.ipynb",
+    "library_id": "libfile_fde3_f-b2bf00ff399881918b4e6e7535609668_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "5b7351e3cab298a68edae7830f676e62af0db73d5b72457d977340f350422e94"
+  },
+  {
+    "key": 10,
+    "name": "Practice_5___LogReg_+_Metrics.ipynb",
+    "library_id": "libfile_fde3_f-acbbb8221fe48191817c56bfd248cfcc_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "5a60d0c0464e5c0861e4afd3c173c27f68bbb9ad897507f5d63f799d0af58c63"
+  },
+  {
+    "key": 11,
+    "name": "xgboost-catboost-blending-and-optuna-tuning.ipynb",
+    "library_id": "libfile_fde3_f-00118e9a8e54819187a24fbdcde67999_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "9dbdce5cdc6467ec0eeac423341880f61ac1659d5ca10ce13ca7cdd0ba42fb19"
+  },
+  {
+    "key": 12,
+    "name": "decision-trees-cheatsheet.html",
+    "library_id": "libfile_fde3_f-6f7f8cbe8b2c81919f41ee849b8fc80e_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "5b6969ff88496e41d11f38aaecbb7081de1d771a814d569cb60e64600b0bf0eb"
+  },
+  {
+    "key": 13,
+    "name": "gradient-boosting-cheatsheet.html",
+    "library_id": "libfile_fde3_f-bdc23e0eb2788191b25c412d59eee0ea_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "c28182f3673ffe8b321117f41590952f1b36695ab8cf24c9415e610a51b963b8"
+  },
+  {
+    "key": 14,
+    "name": "logistic-regression-cheatsheet.html",
+    "library_id": "libfile_fde3_f-0cebf7db404081919970c7dfbef88713_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "12f5ded8e046e0b9d3b594ecda9fcad86c62c821d3a2c516a78bc46ab6fc6bef"
+  },
+  {
+    "key": 15,
+    "name": "log-loss-calibration-slide.html",
+    "library_id": "libfile_fde3_f-87ec5f4c34ac8191930798a3e4cf0ab2_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "257e15bda6ca4c1455007b5b4aa73f9f6baa7d8484824eb6f3cf9f25eb174697"
+  },
+  {
+    "key": 16,
+    "name": "optuna-boosting-cheatsheet.html",
+    "library_id": "libfile_fde3_f-ae5ee740a4e88191a2925830f2f3bf20_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "78553141c1b000d7cb38530b21069a0b0e3a2a7df5f8210a91c6acdc5b235fcb"
+  },
+  {
+    "key": 17,
+    "name": "random-forest-cheatsheet.html",
+    "library_id": "libfile_fde3_f-07098bc90ac88191bad20d89d5112a97_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "64bce31f4d2a89d108de2ee800487dd9002a38b0dcac60ec8c8ba4c4d1c24f8a"
+  },
+  {
+    "key": 18,
+    "name": "roc-auc-cheatsheet.html",
+    "library_id": "libfile_fde3_f-1e78a4ab21748191a65daa961380cc8f_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "4b0f7a95acf1e7f4014d3447f7f3716bc3426062c8b44db28e61b13f9a95ae7e"
+  },
+  {
+    "key": 19,
+    "name": "Вставленный текст(6).txt",
+    "library_id": "libfile_fde3_f-74218c5e39548191ac6bc16d8fa5bd1b_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "001cd2a3a8c70fe30aea9dd838e0f4ef643a0f5c3d476ab36bd3ce64db2100ca"
+  },
+  {
+    "key": 20,
+    "name": "Вставленный текст(7).txt",
+    "library_id": "libfile_fde3_f-1c6759dde02081919e838e5356307750_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "cb5ef4a8690fd182daaba918ab5427858f1e559bc0b4c0c9757ef81eafface32"
+  },
+  {
+    "key": 21,
+    "name": "Вставленный текст(8).txt",
+    "library_id": "libfile_fde3_f-b29a743ff66481919acfc08b7c5b185d_d6c0903c3d1081919d8dfb82fbd50238",
+    "pages": null,
+    "sha256": "2f75032454525ec96ff991676fb5d7b308916dbce1729d14ded07973d0745c01"
+  }
+]

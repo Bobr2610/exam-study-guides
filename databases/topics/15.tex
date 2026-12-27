@@ -1,0 +1,44 @@
+% OFFICIAL topic 15, syllabus p.1 (libfile_fde3_f-a9aac386342c8191a79af67f4b7a074e_d6c0903c3d1081919d8dfb82fbd50238). Content/support: L4 pp.57–76.; per-group provenance below (lecture IDs in tools/sources.json).
+% Q15-S001 | формулировка предоставленного списка | Официальный перечень экзамена 2026/27, физ. с. 1; тема 15: точный заголовок.
+\DBtopic{15}{Функции, процедуры и их параметры}{Функции и процедуры в PostgreSQL. Их отличия, параметры, возвращаемые значения и сценарии применения.}
+% D039 — Лекция 4, физ. с. 64–76; Лекция 6, физ. с. 54; PostgreSQL 17: sql-createfunction,sql-createprocedure,sql-call.
+% Q15-S002 | авторский пример/вывод по указанному механизму; не цитата | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+\textbf{Функция.} Её вызывают как выражение, например \sqlname{SELECT f(10)}; она возвращает значение, набор строк или \sqlname{void}.
+
+% Q15-S003 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+\textbf{Процедура.} Её вызывают командой \sqlname{CALL}; это интерфейс для действия, а не выражение запроса.
+% Q15-S004 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+Обе могут изменять данные при подходящих условиях; «любая функция только читает» --- неверно.
+
+% D039 — Лекция 4, физ. с. 64–76; Лекция 6, физ. с. 54; PostgreSQL 17: sql-createfunction,sql-createprocedure,sql-call.
+% Q15-S005 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт | Л4, физ. с. 76 «FUNCTION и PROCEDURE»; Л6, физ. с. 54 «Граница транзакции: снаружи функции»; PG17 sql-createprocedure, sql-call; ограничения управления транзакцией
+Функция не управляет транзакцией через \sqlname{COMMIT}.
+% Q15-S006 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт | Л4, физ. с. 76 «FUNCTION и PROCEDURE»; Л6, физ. с. 54 «Граница транзакции: снаружи функции»; PG17 sql-createprocedure, sql-call; ограничения управления транзакцией
+Некоторые процедуры, вызванные верхнеуровневым \sqlname{CALL} вне явного транзакционного блока, могут это делать; процедура с \sqlname{SECURITY DEFINER} или прикреплённым предложением \sqlname{SET} не может управлять транзакцией.
+% D040 — Лекция 4, физ. с. 62,69,72–75; S; T12–15. Авторский учебный пример/расчёт; не цитата источника. Txx — номера контрольных тестов в независимом отчёте; повторная проверка ниже в tools/verify.mjs.
+% Q15-S007 | авторский SQL/план: механизм из источника, имена/ввод из учебной схемы; результат проверен | Л4, физ. с. 62 «IF», 69 «А если товара нет?», 72–75 «Создаем процедуру add_stock» … «А если товар не существует?»; PG17 sql-createprocedure; тест add_stock; delta и p_product_id — авторские имена параметров
+\begin{DBcode}
+CREATE PROCEDURE add_stock(p_product_id integer, delta integer)
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF delta IS NULL OR delta <= 0 THEN
+    RAISE EXCEPTION 'positive quantity required';
+  END IF;
+  UPDATE product SET stock = stock + delta WHERE product_id = p_product_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'unknown product'; END IF;
+END; $$;
+\end{DBcode}
+% Q15-S008 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 62 «IF», 69 «А если товара нет?», 72–75 «Создаем процедуру add_stock» … «А если товар не существует?»; S:5–11; regression procedure check; авторский пример delta
+Проверка \sqlname{FOUND} сразу после \sqlname{UPDATE} различает отсутствие товара и успешное обновление.
+% Q15-S009 | авторская формулировка факта/объяснение по указанным опорам | Лекция 4, физ. с. 62,69,72–75; S; T12–15
+В процедуре нет собственного подтверждения: её можно включить в транзакцию большего бизнес-действия.
+
+% D041 — Лекция 4, физ. с. 64–76; PostgreSQL 17: sql-createfunction,sql-createprocedure,sql-call.
+% Q15-S010 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+\textbf{Параметры.} \sqlname{IN} передаёт вход; \sqlname{OUT} задаёт выходной параметр; \sqlname{INOUT} и принимает, и возвращает значение.
+% Q15-S011 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+Для функции задают тип результата (\sqlname{RETURNS}, в том числе \sqlname{RETURNS TABLE}, либо выходные параметры).
+% Q15-S012 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+У процедуры нет возвращаемого значения как у SQL-выражения, но у неё могут быть выходные параметры.
+% Q15-S013 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 64–76 «Создание функции» … «FUNCTION и PROCEDURE»; PG17 sql-createfunction, sql-createprocedure, sql-call; различия и контракт
+Типичный выбор: выражение «стоимость заказа» --- функция; операция «оприходовать партию» --- процедура.

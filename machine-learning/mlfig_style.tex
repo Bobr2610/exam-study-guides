@@ -1,0 +1,18 @@
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% Единственная палитра рисунков v6: глубокие цвета с контрастом на белой бумаге.
+\definecolor{mlblue}{HTML}{1764A0}
+\definecolor{mlorange}{HTML}{AD4E11}
+\definecolor{mlteal}{HTML}{277D70}
+\definecolor{mlpurple}{HTML}{73508F}
+\colorlet{mlbluepale}{mlblue!13!white}
+\colorlet{mlorangepale}{mlorange!13!white}
+\colorlet{mltealpale}{mlteal!13!white}
+\colorlet{mlpurplepale}{mlpurple!13!white}
+\colorlet{mlink}{mlblue}
+\colorlet{mlblack}{black}
+\colorlet{mlpale}{mlbluepale}
+\tikzset{mlfig/.style={font=\footnotesize\sffamily,>=Stealth,inner sep=2pt},
+axis/.style={->,black!75,line width=.45pt},guide/.style={dash pattern=on 2pt off 2pt,black!50,line width=.45pt},
+trend/.style={mlink,line width=1.2pt},arr/.style={->,mlink,line width=.7pt},
+mlnode/.style={draw=mlblue!85!black,fill=mlpale,line width=.5pt,rectangle,align=center,inner xsep=7pt,inner ysep=5pt}}

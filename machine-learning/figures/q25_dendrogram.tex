@@ -1,0 +1,14 @@
+% Л 36–40: две ветви до среза обозначены цветом, бирюзовая пунктирная линия — уровень. Высоты 2,2,10 неизменны.
+% Л, PDF 40: дендрограмма с высотой слияния и срезом. Самостоятельный complete linkage для 0,2,8,10.
+\begin{tikzpicture}[mlfig,x=1.45cm,y=.28cm]
+\draw[axis](.48,0)--(.48,11) node[above]{расстояние};
+\foreach \v in {2,5,10}{\node[left]at(.48,\v){$\v$};\draw[guide](.48,\v)--(4.6,\v);}
+\draw[trend,mlblue] (1,0)--(1,2)--(2,2)--(2,0);
+\draw[trend,mlorange] (3,0)--(3,2)--(4,2)--(4,0);
+\draw[trend] (1.5,2)--(1.5,10)--(3.5,10)--(3.5,2);
+\draw[dashed,thick,mlteal] (.6,5)--(4.6,5);
+\foreach \i/\v in {1/0,2/2,3/8,4/10}{\node[below]at(\i,0){$\v$};}
+\node[anchor=west,align=left,text width=5.0cm]at(4.9,8){Слияние двух групп: максимальное расстояние $10$.};
+\node[anchor=west]at(4.9,5){Срез $h=5$: два кластера.};
+\node[anchor=west]at(4.9,2){Сначала пары на расстоянии $2$.};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% КМО ЛК 7-8.pdf, PDF с.37: перестановка на отложенной выборке; собственные условные значения столбца.
+\begin{tikzpicture}[mlfig,x=1cm,y=.80cm]
+\foreach \xx/\title in {0/Исходные данные,5.3/После перестановки}{
+ \begin{scope}[xshift=\xx cm]
+ \node[font=\footnotesize\bfseries]at(1.2,2.45){\title};
+ \fill[mltealpale](1.1,0)rectangle(2.1,2.0);
+ \draw[black!60](.2,0)rectangle(3.0,2.0);
+ \foreach \y in {.5,1,1.5}{\draw[black!35](.2,\y)--(3,\y);}
+ \draw[black!40](1.1,0)--(1.1,2)(2.1,0)--(2.1,2);
+ \node at(.65,1.75){$x_1$};\node at(1.60,1.75){$x_j$};\node at(2.55,1.75){$y$};
+ \foreach \y/\a/\b in {1.25/A/4,.75/B/7,.25/C/5}{\node at(.65,\y){\a};\node at(2.55,\y){\b};}
+ \end{scope}}
+ \foreach \y/\v in {1.25/12,.75/20,.25/16}{\node at(1.6,\y){\v};}
+ \begin{scope}[xshift=5.3cm]\foreach \y/\v in {1.25/20,.75/16,.25/12}{\node at(1.6,\y){\v};}\end{scope}
+ \draw[arr,mlteal](3.20,1.0)--node[above,font=\scriptsize]{только $x_j$}(5.35,1.0);
+ \node[below,text=mlblue]at(1.6,-.05){$Q_0=4$};
+ \node[below,text=mlorange]at(6.9,-.05){$Q_j=7$};
+ \node[below,align=center]at(4.3,-.65){Одна и та же обученная модель: $Q_j-Q_0=3$};
+\end{tikzpicture}

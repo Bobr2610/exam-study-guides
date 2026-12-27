@@ -1,0 +1,26 @@
+% Л 26–29; синтетические координаты прежние. Синий круг и оранжевый квадрат — две компоненты ядер, бирюзовое кольцо — общая граница, серый крест — шум.
+% Л, PDF 26–29: классификация точек DBSCAN. Новый точный 2D-пример: epsilon=1, MinPts=4, два компонента ядер и общая граница.
+\begin{tikzpicture}[mlfig,x=2.2cm,y=1.5cm]
+\draw[axis](-.65,-.65)--(3.12,-.65)node[below left]{$x_{i1}$};
+\draw[axis](-.65,-.65)--(-.65,2.12)node[above]{$x_{i2}$};
+\begin{scope}[x=1.5cm,y=1.5cm]
+% Isotropic coordinates for the circular epsilon regions (not stretched).
+\end{scope}
+\draw[dashed,mlblue] (.4,0) ellipse[x radius=2.2cm,y radius=1.5cm];
+\draw[dashed,mlorange] (2,0) ellipse[x radius=2.2cm,y radius=1.5cm];
+\foreach \x/\y in {0/0,.4/0,0/.3,0/-.3}{\fill[mlblue](\x,\y)circle(2.4pt);}
+\foreach \x/\y in {2.4/0,2/0,2.4/.3,2.4/-.3}{\node[draw=mlorange,fill=mlorange,rectangle,minimum size=4.8pt,inner sep=0pt] at(\x,\y){};}
+\draw[mlteal,fill=white,thick](1.2,0)circle(3pt);
+\draw[black!65,thick](1.15,1.65)--(1.25,1.75) (1.15,1.75)--(1.25,1.65);
+\node[above]at(1.2,1.8){шум};
+\node[above]at(1.2,.19){граница};
+\node[below]at(.4,-.08){$p$};\node[below]at(2,-.08){$q$};
+\draw[arr,mlblue](.4,.06)--(.4,.96);\node[left]at(.4,.56){$\varepsilon=1$};
+\node[anchor=west,align=left,text width=4.4cm] at(3.25,.84)
+ {\textbf{$\mathrm{MinPts}=4$}\\
+  {\color{mlblue}$\bullet$} / {\color{mlorange}$\blacksquare$}~ядра: не менее 4 точек;\\
+  {\color{mlteal}$\circ$}~общая граница: 3 точки;\\
+  $\times$~шум.};
+\node[anchor=west,align=left,text width=4.4cm]at(3.25,-.2)
+ {Граница не соединяет два кластера ядер. Её назначение может зависеть от обхода.};
+\end{tikzpicture}

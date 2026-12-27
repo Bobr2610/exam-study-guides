@@ -1,0 +1,38 @@
+% КМО ЛК 2_2.pdf, PDF с.11: геометрия L1/L2 — допустимые области, изолинии потери, точка первого касания. Свой аналитический пример Q=(w1-.55)^2+(w2-1.65)^2; t=1.
+\begin{tikzpicture}[mlfig,x=1.25cm,y=1.25cm]
+\foreach \shift/\type in {0/1,5.1/2}{
+ \begin{scope}[shift={(\shift,0)}]
+ \ifnum\type=1
+ \fill[mlbluepale](-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+ \draw[mlblue,thick](-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+ \else
+ \fill[mlbluepale](0,0)circle(1);\draw[mlblue,thick](0,0)circle(1);
+ \fi
+ \draw[axis](-1.4,0)--(1.85,0)node[right]{$w_1$};
+ \draw[axis](0,-1.35)--(0,2.55)node[above]{$w_2$};
+ \foreach \v in {-1,1}{\node[below]at(\v,0){$\v$};\node[left]at(0,\v){$\v$};}
+ \begin{scope}
+ \clip(-1.43,-1.15)rectangle(1.85,2.4);
+ \ifnum\type=1
+ \pgfmathsetmacro\radius{sqrt(.55*.55+.65*.65)}
+ \else
+ \pgfmathsetmacro\radius{sqrt(.55*.55+1.65*1.65)-1}
+ \fi
+ \draw[mlorange,line width=.8pt](.55,1.65)circle(\radius);
+ \draw[mlorange,dashed](.55,1.65)circle(.33);
+ \draw[mlorange,dashed](.55,1.65)circle({\radius+.3});
+ \end{scope}
+ \fill[black](.55,1.65)circle(1.9pt);
+ \node[above right]at(.55,1.65){$w^0$};
+ \ifnum\type=1
+ \fill[mlorange](0,1)circle(2.5pt);
+ \node[anchor=north west,text=mlorange,fill=white]at(.08,.98){$w^*=(0,1)$};
+ \node[below,align=center]at(0,-1.35){$|w_1|+|w_2|\le1$\\LASSO};
+ \else
+ \pgfmathsetmacro\vnorm{sqrt(.55*.55+1.65*1.65)}
+ \fill[mlorange]({.55/\vnorm},{1.65/\vnorm})circle(2.5pt);
+ \node[anchor=north west,text=mlorange,fill=white]at(.37,.91){$w^*\approx(0{,}32;0{,}95)$};
+ \node[below,align=center]at(0,-1.35){$w_1^2+w_2^2\le1$\\Ridge};
+ \fi
+ \end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Л 53–57: синий главный компонент PC1, оранжевый PC2 (пунктир, нулевая доля). Данные и координаты прежние.
+% Л, PDF 57: главные направления, координаты нового базиса, объяснённая дисперсия. Самостоятельный пример из Q26.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=.98cm,y=.98cm]
+\node[font=\footnotesize\bfseries] at(0,1.95){Исходное пространство};
+\draw[axis](-1.5,0)--(1.65,0)node[right]{$x_{i1}$};\draw[axis](0,-1.4)--(0,1.58)node[above]{$x_{i2}$};
+\draw[trend,mlblue](-1.32,-1.32)--(1.4,1.4)node[right]{$v_1$};
+\draw[guide,mlorange](-.8,.8)--(.8,-.8)node[right]{$v_2$};
+\foreach \x in {-1,0,1}{\fill[mlblack](\x,\x)circle(2.4pt);}
+\end{scope}
+\begin{scope}[xshift=4.7cm,x=.86cm]
+\node[font=\footnotesize\bfseries] at(0,1.91){Новый базис};
+\draw[axis](-1.85,0)--(1.8,0)node[right]{PC1};
+\draw[axis](0,-1.25)--(0,1.58)node[left]{PC2};
+\foreach \x/\t in {-1.414/{-\sqrt2},0/0,1.414/{\sqrt2}}{\fill[mlblue](\x,0)circle(2.4pt);\node[below]at(\x,-.06){$\t$};}
+\node[below,align=center]at(0,-.6){PC2 $=0$\\у всех точек};
+\end{scope}
+\begin{scope}[xshift=8.05cm,x=.90cm,y=2.8cm]
+\node[font=\footnotesize\bfseries] at(1.1,.69){Доля дисперсии};
+\draw[axis](0,-.5)--(0,.53);
+\draw[axis](0,-.5)--(2.7,-.5);
+\filldraw[fill=mlbluepale,draw=mlblue] (.48,-.5) rectangle (1.08,.5);
+\draw[thick,mlorange](1.68,-.5)--(2.28,-.5);
+\node[left]at(0,.5){100\%};
+\node[below]at(.78,-.5){PC1};\node[below]at(1.98,-.5){PC2};
+\end{scope}
+\end{tikzpicture}

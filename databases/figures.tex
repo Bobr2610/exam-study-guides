@@ -1,0 +1,221 @@
+% Original diagrams for the standalone database guide. Semantics: lecture 2 (entity map and multiplicities), lecture 3 (grain), lecture 5 (logical/physical plans), lecture 6 (MVCC timeline).
+\usetikzlibrary{positioning,arrows.meta,calc}
+% F-DBerfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л2, физ. с. 18–23 «Шаг 5. Рисуем связи и кардинальность» … «Превращаем ER-модель в таблицы»; S:1–24, обязательные FK и составной PK. 1:N — максимальная кратность; родитель может не иметь строк. Векторная авторская схема, данные из S.
+\newcommand{\DBerfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,dbbox/.style={draw,rounded corners=.6mm,align=center,inner sep=4pt,minimum width=24mm},line width=.5pt]
+\node[dbbox] (c) at (0,0) {\textbf{Покупатель}\\\texttt{customer}};
+\node[dbbox] (o) at (3.4,0) {\textbf{Заказ}\\\texttt{orders}};
+\node[dbbox] (i) at (3.4,-1.7) {\textbf{Позиция}\\\texttt{order\_item}};
+\node[dbbox] (p) at (0,-1.7) {\textbf{Товар}\\\texttt{product}};
+\draw (c.east)--node[above,pos=.15]{1}node[above,pos=.83]{N}(o.west);
+\draw (o.south)--node[right,pos=.18]{1}node[right,pos=.82]{N}(i.north);
+\draw (p.east)--node[above,pos=.15]{1}node[above,pos=.83]{N}(i.west);
+\end{tikzpicture}\par\small
+% F-DBerfig-caption | смысл подписи к схеме/таблице, не цитата | Л2, физ. с. 18–23 «Шаг 5. Рисуем связи и кардинальность» … «Превращаем ER-модель в таблицы»; S:1–24, обязательные FK и составной PK. 1:N — максимальная кратность; родитель может не иметь строк. Векторная авторская схема, данные из S.
+\captionof{figure}{Одна позиция принадлежит одному заказу и одному товару.}
+\end{minipage}\par\medskip}
+% F-DBmvccfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л6, физ. с. 46–48 «Одна строка - две версии после UPDATE» … «Один BEGIN - не всегда один снимок», 63 «Снимок данных», 77 «READ COMMITTED - настройка по умолчанию»; PG17 transaction-iso §13.2.1; условный 10→20 и два SELECT: до/после COMMIT. Не измерение двух независимых сессий.
+\newcommand{\DBmvccfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,line width=.5pt]
+\node[anchor=east] at (0,0) {Писатель};
+\node[anchor=east] at (0,-1.35) {Читатель};
+\draw[->] (0,0)--(8.6,0); \draw[->] (0,-1.35)--(8.6,-1.35);
+\draw[fill=black] (1,0) circle(1.7pt) (4.8,0) circle(1.7pt);
+\node[above,align=center] at (1,0) {\texttt{UPDATE}\\$10\to20$};
+\node[above] at (4.8,0) {\texttt{COMMIT}};
+\draw[fill=black] (3,-1.35) circle(1.7pt) (7,-1.35) circle(1.7pt);
+\node[below,align=center] at (3,-1.35) {\texttt{SELECT}\\видит 10};
+\node[below,align=center] at (7,-1.35) {\texttt{SELECT}\\видит 20};
+\draw[densely dashed] (4.8,-1.35)--(4.8,-.08);
+\end{tikzpicture}\par\small
+% F-DBmvccfig-caption | смысл подписи к схеме/таблице, не цитата | Л6, физ. с. 46–48 «Одна строка - две версии после UPDATE» … «Один BEGIN - не всегда один снимок», 63 «Снимок данных», 77 «READ COMMITTED - настройка по умолчанию»; PG17 transaction-iso §13.2.1; условный 10→20 и два SELECT: до/после COMMIT. Не измерение двух независимых сессий.
+\captionof{figure}{При READ COMMITTED каждый обычный SELECT получает свой снимок.}
+\end{minipage}\par\medskip}
+% F-DBgrainfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л3, физ. с. 17–21 «GROUP BY: одна строка на каждую группу» … «Как обрабатываются агрегаты: сначала строки, потом группы», 35 «Отчет №1: стоимость каждого заказа»; S:30–37. 5 позиций, 4 заказа, 3 суммы >400 (101,103,104); SELECT 2 независимо выполнен.
+\newcommand{\DBgrainfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.5pt,>=Stealth,b/.style={draw,align=center,minimum height=9mm,minimum width=23mm,inner sep=3pt}]
+\node[b] (p) {Позиции\\5 строк};
+\node[b,right=9mm of p] (o) {\texttt{total}\\4 строки};
+\node[b,right=9mm of o] (h) {\texttt{total} $>400$\\3 строки};
+\draw[->] (p)--(o);\draw[->](o)--(h);
+\end{tikzpicture}\par\small
+% F-DBgrainfig-caption | смысл подписи к схеме/таблице, не цитата | Л3, физ. с. 17–21 «GROUP BY: одна строка на каждую группу» … «Как обрабатываются агрегаты: сначала строки, потом группы», 35 «Отчет №1: стоимость каждого заказа»; S:30–37. 5 позиций, 4 заказа, 3 суммы >400 (101,103,104); SELECT 2 независимо выполнен.
+\captionof{figure}{Одна строка после группировки соответствует заказу, а не позиции.}
+\end{minipage}\par\medskip}
+% F-DBplanfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условная таблица чисел 100,2,5,18; 2×5≈10 строк суммарно, это НЕ измеренный EXPLAIN.
+\newcommand{\DBplanfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+% F-DBplanfig-caption | смысл подписи к схеме/таблице, не цитата | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условная таблица чисел 100,2,5,18; 2×5≈10 строк суммарно, это НЕ измеренный EXPLAIN.
+\SeriesTableCaption{Условный фрагмент плана: числа представляют разные величины}\par\smallskip\begin{tabular}{@{}p{.28\linewidth}p{.58\linewidth}@{}}\toprule
+Признак в плане & Что означает для ответа\\\midrule
+% F-DBplanfig-row-rows-100 | условное числовое объяснение, проверенная арифметика | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условные числа отдельно от замера.
+\texttt{rows=100} & Ожидалось 100 возвращаемых строк за проход узла.\\
+% F-DBplanfig-row-actual-rows-2 | условное числовое объяснение, проверенная арифметика | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условные числа отдельно от замера.
+\texttt{actual rows=2} & В среднем получено две. Большое расхождение --- повод проверить статистику и корреляцию условий.\\
+% F-DBplanfig-row-loops-5 | условное числовое объяснение, проверенная арифметика | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условные числа отдельно от замера.
+\texttt{loops=5} & Узел исполнен пять раз. В сумме прошло приблизительно десять строк.\\
+% F-DBplanfig-row-shared-hit-18 | условное числовое объяснение, проверенная арифметика | Л5, физ. с. 72–77 «Что такое cost: оценка работы, а не миллисекунды» … «BUFFERS: память или физическое чтение»; PG17 using-explain §14.1.2; условные числа отдельно от замера.
+\texttt{shared hit=18} & 18 обращений нашли блоки в общих буферах. Это не «18 строк» и не «18 КБ».\\\bottomrule
+\end{tabular}\par\small
+
+\end{minipage}\par\medskip}
+
+% Topic 5 / Lecture 2, slides 2–10: dependencies and normal forms; schematic of the existing shop example.
+% F-DBnffig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л2, физ. с. 8–10 «2НФ: зависит от всего ключа» … «Магазин после нормализации»; Database System Concepts 7e слайды 7.14,7.16,7.28 (физ. с.11,13,25). Стрелки ФЗ, не внешние ключи; имена/ID из допущений магазина.
+\newcommand{\DBnffig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,line width=.5pt,b/.style={draw,minimum height=7mm,minimum width=24mm,align=center,inner sep=3pt}]
+\node[b] (order) at (0,0) {ID заказа};
+\node[b] (buyer) at (4.5,0) {ID покупателя};
+\node[b] (name) at (9,0) {Имя покупателя};
+\draw[->] (order)--node[above=1.5pt]{часть ключа}(buyer);
+\draw[->] (buyer)--(name);
+\node[b] (product) at (0,-1.2) {ID товара};
+\node[b] (pname) at (4.5,-1.2) {Название товара};
+\draw[->] (product)--node[above=1.5pt]{часть ключа}(pname);
+\node[b] (pair) at (0,-2.4) {ID заказа + ID товара};
+\node[b] (qty) at (6,-2.4) {Количество; цена продажи};
+\draw[->] (pair)--node[above=1.5pt]{целый ключ}(qty);
+\end{tikzpicture}
+% F-DBnffig-caption | смысл подписи к схеме/таблице, не цитата | Л2, физ. с. 8–10 «2НФ: зависит от всего ключа» … «Магазин после нормализации»; Database System Concepts 7e слайды 7.14,7.16,7.28 (физ. с.11,13,25). Стрелки ФЗ, не внешние ключи; имена/ID из допущений магазина.
+\captionof{figure}{Зависимость от части составного ключа нарушает 2НФ; цепочка «ID заказа — ID покупателя — имя покупателя» объясняет транзитивную зависимость в заголовке заказа.}
+\end{minipage}\par\medskip}
+
+% Topic 9 / Lecture 3, slides 22–37: outer joins, multiplicity. Values are from practice/schema.sql.
+% F-DBjoinfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л3, физ. с. 26–27 «LEFT JOIN: все строки слева, даже без пары» … «LEFT JOIN + COUNT: показать и нулевые значения», 33–36 «Ошибка JOIN: WHERE уничтожает смысл LEFT JOIN» … «Отчет №2: оплаченные покупки по каждому клиенту»; S:25,30–34 и SELECT 3; слева реальные учебные пары; справа независимый расчёт 2×3=6 при двух связях 1:N.
+\newcommand{\DBjoinfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Покупатель & № заказа\\\midrule
+1 Анна & 101\\
+1 Анна & 102\\
+2 Борис & 104\\
+3 Вера & \texttt{NULL}\\\bottomrule
+\end{tabular}\qquad
+\begin{tikzpicture}[baseline=(x.base),font=\footnotesize,>=Stealth]
+\node[draw,align=center,inner sep=5pt] (x) {Один заказ\\2 позиции $\times$ 3 оплаты};
+\node[draw,align=center,below=4mm of x,inner sep=4pt] (y) {6 пар\\в соединённом наборе};
+\draw[->] (x)--(y);
+\end{tikzpicture}
+% F-DBjoinfig-caption | смысл подписи к схеме/таблице, не цитата | Л3, физ. с. 26–27 «LEFT JOIN: все строки слева, даже без пары» … «LEFT JOIN + COUNT: показать и нулевые значения», 33–36 «Ошибка JOIN: WHERE уничтожает смысл LEFT JOIN» … «Отчет №2: оплаченные покупки по каждому клиенту»; S:25,30–34 и SELECT 3; слева реальные учебные пары; справа независимый расчёт 2×3=6 при двух связях 1:N.
+\captionof{figure}{Слева результат LEFT JOIN только по оплаченным заказам перед подсчётом: строка Веры сохраняется. INNER JOIN исключил бы её. Справа показан риск повторного суммирования при двух связях 1:N.}
+\end{minipage}\par\medskip}
+
+% Topic 10 / Lecture 4, slides 2–7: recursive CTE. Synthetic category table from the printed query, tested locally.
+% F-DBctefig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л4, физ. с. 4–7 «Рекурсивный CTE: когда данные образуют дерево» … «Рекурсия и циклы: как не уйти в бесконечность»; PG17 queries-with §7.8.2; S:40–41 и SELECT 5/recursive cycle. Уровни глубины 0,1,2; пустой следующий слой.
+\newcommand{\DBctefig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.5pt,>=Stealth,c/.style={circle,draw,minimum size=8mm,inner sep=2pt}]
+\node[c] (r) at (0,0) {1};
+\node[c] (a) at (-1.6,-1.1) {2};
+\node[c] (b) at (1.6,-1.1) {3};
+\node[c] (d) at (-1.6,-2.2) {4};
+\draw[->] (r)--(a); \draw[->] (r)--(b); \draw[->] (a)--(d);
+\node[anchor=west] at (2.7,0) {якорь, глубина 0: $\{1\}$};
+\node[anchor=west] at (2.7,-1.1) {шаг 1, глубина 1: $\{2,3\}$};
+\node[anchor=west] at (2.7,-2.2) {шаг 2, глубина 2: $\{4\}$};
+\node[anchor=west] at (2.7,-2.85) {шаг 3: $\varnothing$, остановка};
+\end{tikzpicture}\par
+% F-DBctefig-caption | смысл подписи к схеме/таблице, не цитата | Л4, физ. с. 4–7 «Рекурсивный CTE: когда данные образуют дерево» … «Рекурсия и циклы: как не уйти в бесконечность»; PG17 queries-with §7.8.2; S:40–41 и SELECT 5/recursive cycle. Уровни глубины 0,1,2; пустой следующий слой.
+\captionof{figure}{Рекурсия на дереве категорий: каждый проход получает следующий слой строк.}
+\end{minipage}\par\medskip}
+
+% Topic 11 / Lecture 4, slides 8–18: window frames. Numbers follow the printed arithmetic example, not a measured benchmark.
+% F-DBwindowfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л4, физ. с. 10–15 «PARTITION BY: средняя цена внутри категории» … «LAG: сравнение с предыдущей строкой»; PG17 tutorial-window §3.5; отдельный условный total: 100,40,60; проверка window frames (200 против 100 на третьей строке).
+\newcommand{\DBwindowfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,line width=.5pt]
+\node[anchor=east] at (0,.5) {Строка, \texttt{total}};
+\foreach \x/\v in {0/100,1/40,2/60} {
+  \draw (\x,0) rectangle ++(1,1);
+  \node at (\x+.5,.5) {\v};
+}
+\draw[semithick] (0,-.15)--(0,-.35)--(3,-.35)--(3,-.15);
+\node[anchor=west] at (3.15,-.25) {с начала: $100+40+60=200$};
+\draw[semithick] (1,-.55)--(1,-.75)--(3,-.75)--(3,-.55);
+\node[anchor=west] at (3.15,-.65) {предыдущая + текущая: $40+60=100$};
+\node[above] at (2.5,1.0) {текущая};
+\end{tikzpicture}
+% F-DBwindowfig-caption | смысл подписи к схеме/таблице, не цитата | Л4, физ. с. 10–15 «PARTITION BY: средняя цена внутри категории» … «LAG: сравнение с предыдущей строкой»; PG17 tutorial-window §3.5; отдельный условный total: 100,40,60; проверка window frames (200 против 100 на третьей строке).
+\captionof{figure}{На третьей строке одной секции две разные рамки дают разные суммы. Ни одна рамка не сворачивает строки результата.}
+\end{minipage}\par\medskip}
+
+% Topic 20 / Lecture 5, slides 36–60, and PostgreSQL 17 indexes-multicolumn: schematic key order, not a page dump.
+% F-DBbtreefig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л5, физ. с. 39–44 «B-tree: упорядоченная структура поиска» … «Составной индекс: покупатель + статус»; PG17 indexes-multicolumn §11.3; S:30–34; сортировка (customer_id,ordered_on), схема не дамп страниц.
+\newcommand{\DBbtreefig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.5pt,>=Stealth]
+\node[draw,align=center,inner sep=4pt] (root) at (0,0) {Разделитель ключей\\$(2,\;01.03)$};
+\node[draw,align=center,inner sep=4pt] (l) at (-3,-1.55) {$(1,01.03)$\quad $(1,02.03)$};
+\node[draw,align=center,inner sep=4pt,fill=black!8] (r) at (3,-1.55) {$(2,01.03)$\quad $(2,03.03)$};
+\draw[->] (root.south west)--node[above left]{меньше}(l.north);
+\draw[->] (root.south east)--node[above right]{не меньше}(r.north);
+\draw[->] (l.east)--(r.west);
+\node[align=center] at (3,-2.25) {один соседний диапазон\\для покупателя 2};
+\end{tikzpicture}
+% F-DBbtreefig-caption | смысл подписи к схеме/таблице, не цитата | Л5, физ. с. 39–44 «B-tree: упорядоченная структура поиска» … «Составной индекс: покупатель + статус»; PG17 indexes-multicolumn §11.3; S:30–34; сортировка (customer_id,ordered_on), схема не дамп страниц.
+\captionof{figure}{Условное дерево составного ключа \texttt{(customer\_id, ordered\_on)}; листья упорядочены. Поиск только по дате не выделяет один такой соседний диапазон.}
+\end{minipage}\par\medskip}
+
+% Topic 23 / Lecture 5, slides 61–85: three access paths. Shading identifies candidate pages, not measured I/O.
+% F-DBscanfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л5, физ. с. 66–70 «Seq Scan: последовательное чтение» … «Index Only Scan: иногда достаточно самого индекса»; PG17 using-explain §14.1; схематические страницы 0–5, выделенные 1,4 — авторские кандидаты, не измеренные чтения.
+\newcommand{\DBscanfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.5pt]
+\foreach \y/\lbl in {0/Seq Scan,-1.1/Index Scan,-2.2/Bitmap Heap Scan}{
+  \node[anchor=east] at (-.2,\y+.275) {\texttt{\lbl}};
+  \foreach \x in {0,...,5}{
+    \ifdim\y pt=0pt\fill[black!15] (\x*.75,\y) rectangle ++(.67,.55);\fi
+    \ifdim\y pt<0pt\ifnum\x=1\fill[black!15] (\x*.75,\y) rectangle ++(.67,.55);\fi\ifnum\x=4\fill[black!15] (\x*.75,\y) rectangle ++(.67,.55);\fi\fi
+    \draw (\x*.75,\y) rectangle ++(.67,.55);
+    \node at (\x*.75+.335,\y+.275) {\x};
+  }
+}
+\node[anchor=west,align=left] at (4.7,.275) {все страницы};
+\node[anchor=west,align=left] at (4.7,-.825) {точечные ссылки};
+\node[anchor=west,align=left] at (4.7,-1.925) {сгруппированные\\адреса кандидатов};
+\end{tikzpicture}
+% F-DBscanfig-caption | смысл подписи к схеме/таблице, не цитата | Л5, физ. с. 66–70 «Seq Scan: последовательное чтение» … «Index Only Scan: иногда достаточно самого индекса»; PG17 using-explain §14.1; схематические страницы 0–5, выделенные 1,4 — авторские кандидаты, не измеренные чтения.
+\captionof{figure}{Схематические страницы таблицы. Bitmap Index Scan сначала создаёт карту кандидатов; Bitmap Heap Scan посещает отмеченные в карте страницы таблицы. Выделение показывает лишь нужные страницы, не фактическую стоимость.}
+\end{minipage}\par\medskip}
+
+% Topic 24 / Lecture 6, slides 2–16: explicitly hypothetical estimate vs actual, calculated in explanatory text.
+% F-DBselectivityfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л6, физ. с. 2 «Статистика PostgreSQL: как оценить количество строк», 14–16 «Плохой план - повод проверить статистику» … «Алгоритм оптимизации: пять последовательных шагов»; PG17 planner-stats §14.2; условный пример 100/100000=0,1%, 20000/100000=20%, отношение 200; векторная шкала процентов.
+\newcommand{\DBselectivityfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,x=.37cm,line width=.5pt,>=Stealth]
+\node[anchor=east] at (-.6,1.2) {Оценка};
+\node[anchor=east] at (-.6,.35) {Факт};
+\draw[fill=black!25] (0,.95) rectangle (.1,1.45);
+\draw[fill=black!25] (0,.1) rectangle (20,.6);
+\node[anchor=west] at (.7,1.2) {0,1\% (100 строк)};
+\node[anchor=east] at (19.8,.35) {20\% (20\,000 строк)};
+\draw[->] (0,-.35)--(21,-.35);
+\foreach \x in {0,5,10,15,20}{\draw (\x,-.35)--++(0,-.14); \node[below] at (\x,-.5) {\x\%};}
+\end{tikzpicture}
+% F-DBselectivityfig-caption | смысл подписи к схеме/таблице, не цитата | Л6, физ. с. 2 «Статистика PostgreSQL: как оценить количество строк», 14–16 «Плохой план - повод проверить статистику» … «Алгоритм оптимизации: пять последовательных шагов»; PG17 planner-stats §14.2; условный пример 100/100000=0,1%, 20000/100000=20%, отношение 200; векторная шкала процентов.
+\captionof{figure}{Учебные, не измеренные данные: ошибка оценки в 200 раз. Селективность — доля выбранных строк, а не время работы.}
+\end{minipage}\par\medskip}
+
+% Topic 25 / Lecture 6, slides 20–40: transaction boundary and savepoint.
+% F-DBsavefig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л6, физ. с. 31–35 «SAVEPOINT: точка сохранения» … «COMMIT, ROLLBACK, ROLLBACK TO»; PG17 sql-savepoint; тест savepoint, временная схема не замер; COMMIT только после частичного отката.
+\newcommand{\DBsavefig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.5pt,>=Stealth]
+\draw[->] (0,0)--(12,0);
+\foreach \x in {0,2.4,4.6,7.2,9.3,11.3}{\fill (\x,0) circle(1.7pt);}
+\node[above] at (0,0) {\texttt{BEGIN}};
+\node[below,align=center] at (2.4,0) {запись\\заказа};
+\node[above] at (4.6,0) {\texttt{SAVEPOINT}};
+\node[below,align=center] at (7.2,0) {ошибка\\скидки};
+\node[above,align=center] at (9.3,0) {\texttt{ROLLBACK TO}\\\texttt{SAVEPOINT}};
+\node[below] at (11.3,0) {\texttt{COMMIT}};
+\draw[<-,densely dashed] (4.6,.65)--(9.3,.65);
+\end{tikzpicture}
+% F-DBsavefig-caption | смысл подписи к схеме/таблице, не цитата | Л6, физ. с. 31–35 «SAVEPOINT: точка сохранения» … «COMMIT, ROLLBACK, ROLLBACK TO»; PG17 sql-savepoint; тест savepoint, временная схема не замер; COMMIT только после частичного отката.
+\captionof{figure}{Частичный откат отменяет действия после точки сохранения; подтверждение всей транзакции происходит лишь в конце.}
+\end{minipage}\par\medskip}
+
+% Topic 30 / Lecture 6, slides 60–100, PostgreSQL 17 explicit-locking: wait-for graph.
+% F-DBdeadlockfig | родная TikZ-геометрия / TeX-таблица, авторские значения | Л6, физ. с. 86–88 «Deadlock: две транзакции ждут друг друга» … «Ошибка deadlock»; PG17 explicit-locking §13.3.4; A держит 1, ждёт 2; B держит 2, ждёт 1, цикл; схема, конкуренция не измерялась.
+\newcommand{\DBdeadlockfig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,line width=.55pt,>=Stealth,n/.style={draw,align=center,minimum width=32mm,inner sep=5pt}]
+\node[n] (a) at (0,0) {Транзакция A\\держит строку 1};
+\node[n] (b) at (7,0) {Транзакция B\\держит строку 2};
+\draw[->] (a.north east) to[bend left=22] node[above]{ждёт строку 2} (b.north west);
+\draw[->] (b.south west) to[bend left=22] node[below]{ждёт строку 1} (a.south east);
+\end{tikzpicture}
+% F-DBdeadlockfig-caption | смысл подписи к схеме/таблице, не цитата | Л6, физ. с. 86–88 «Deadlock: две транзакции ждут друг друга» … «Ошибка deadlock»; PG17 explicit-locking §13.3.4; A держит 1, ждёт 2; B держит 2, ждёт 1, цикл; схема, конкуренция не измерялась.
+\captionof{figure}{Цикл ожидания: каждая транзакция удерживает необходимую другой строку.}
+\end{minipage}\par\medskip}

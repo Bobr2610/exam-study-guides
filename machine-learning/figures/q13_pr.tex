@@ -1,0 +1,30 @@
+% Цветовая семантика v6: PR-кривая синяя, baseline оранжевый, сумма AP бирюзовая и фиолетовая с разными подписями прямоугольников; номера порогов сохраняются.
+% ЛК4 PDF с.28–31: условная начальная точка и площадь под PR-кривой (с.30). Собственная геометрия четырех тестовых баллов.
+% Правая панель: независимая ступенчатая запись AP = сумма ΔR*P; это не ломаная PR, формула в q13 и sklearn average_precision_score.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=4.5cm,y=3.1cm]
+\node[font=\footnotesize\bfseries]at(.52,1.22){а) PR-кривая};
+\fill[mlbluepale](0,0)--(0,1)--(.5,1)--(.5,.5)--(1,.666667)--(1,0)--cycle;
+\draw[axis](0,0)--(1.13,0)node[right]{Recall};
+\draw[axis](0,0)--(0,1.13)node[above]{Precision};
+\draw[guide,mlorange](0,.5)--(1.05,.5);
+\node[left]at(0,.5){$1/2$};\node[left]at(0,1){$1$};\node[left]at(0,.666667){$2/3$};
+\draw[trend,mlblue](0,1)--(.5,1)--(.5,.5)--(1,.666667)--(1,.5);
+\draw[mlblue,fill=white,thick](0,1)circle(2.2pt);
+\fill[mlblue](.5,1)circle(2pt)(.5,.5)circle(2pt)(1,.666667)circle(2pt)(1,.5)circle(2pt);
+\node[above]at(.5,1){1};\node[below left]at(.5,.5){2};\node[above right]at(1,.666667){3};\node[below right]at(1,.5){4};
+\node[below]at(.5,0){$1/2$};\node[below]at(1,0){$1$};
+\node[anchor=west]at(.08,.14){$19/24$};
+\end{scope}
+\begin{scope}[shift={(7.2cm,0)},x=4.5cm,y=3.1cm]
+\node[font=\footnotesize\bfseries]at(.52,1.22){б) Слагаемые AP};
+\fill[mltealpale](0,0)rectangle(.5,1);\fill[mlpurplepale](.5,0)rectangle(1,.666667);
+\draw[axis](0,0)--(1.13,0)node[right]{Recall};\draw[axis](0,0)--(0,1.13)node[above]{Precision};
+\draw[guide,mlorange](0,.5)--(1.04,.5);
+\draw[trend,mlteal](0,1)--(.5,1)--(.5,.666667)--(1,.666667);
+\node[above]at(.25,1){$P_1=1$};\node[above]at(.75,.666667){$P_3=2/3$};
+\node[left]at(0,1){$1$};\node[left]at(0,.666667){$2/3$};\node[left]at(0,.5){$1/2$};
+\node[below]at(.5,0){$1/2$};\node[below]at(1,0){$1$};
+\node at(.25,.26){$1/2$};\node at(.75,.22){$1/3$};
+\end{scope}
+\end{tikzpicture}

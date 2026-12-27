@@ -1,0 +1,11 @@
+% Цветовая семантика v6: синяя сигмоида, оранжевые направляющие к выделенной вероятности.
+% ЛК3 PDF с.19–22 — logit и сигмоида; p(ln3)=3/4 из теста (7), №6. Самостоятельная аналитическая кривая.
+\begin{tikzpicture}[x=.92cm,y=3.0cm,mlfig]
+\draw[axis] (-4.2,0)--(4.7,0) node[right]{$s$ (логит)}; \draw[axis] (0,-.04)--(0,1.15) node[above]{$p$};
+\draw[guide] (-4,1)--(4,1); \draw[guide,mlorange] (0,.75)--(1.0986,.75)--(1.0986,0);
+\draw[trend,mlblue,domain=-4:4.2,samples=45] plot(\x,{1/(1+exp(-\x))});
+\fill[mlblue] (0,.5) circle(2pt) (1.0986,.75) circle(2pt);
+\node[left] at (0,1){$1$}; \node[left] at (0,.75){$3/4$}; \node[anchor=east,fill=white,inner sep=1pt] at (-.07,.53){$1/2$};
+\node[below] at (1.0986,0){$\ln3$};\node[below] at (0,0){$0$};
+\node[anchor=west,align=left,text width=3.7cm] at (5,.55){При $s=0$ оба исхода равновероятны. При $s=\ln3$ шансы равны $3:1$, а вероятность положительного класса равна $3/4$.};
+\end{tikzpicture}

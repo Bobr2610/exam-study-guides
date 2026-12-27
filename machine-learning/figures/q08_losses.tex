@@ -1,0 +1,37 @@
+% Цветовая семантика v6: линейная граница и hinge синие, log зелёно-бирюзовый штрих, пороговая потеря оранжевая точечная; различие формы и штрихов не теряется в монохромной печати.
+% ЛК3 PDF с.8–10 (нормаль, знаки, пространственная гиперплоскость), с.11–12 (surrogate curves).
+% Панель a — оригинальная двумерная геометрия примера q08: s=2*x1-x2-1, проекция (2,1) на границу (1.2,1.4).
+% Панель б — аналитические графики трех функций; [M<=0] соответствует оговоренной пессимистической конвенции.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=1.02cm,y=.70cm]
+\node[font=\footnotesize\bfseries] at (1.1,4.7) {а) Линейная граница};
+\begin{scope}
+\clip (-.9,-.85) rectangle (3.15,4.05);
+\fill[mlbluepale](-.9,-.85)--(3.15,-.85)--(3.15,4.05)--(2.525,4.05)--(.075,-.85)--cycle;
+\draw[trend,mlblue](-.9,-2.8)--(3.15,5.3);
+\end{scope}
+\draw[axis](-.95,0)--(3.35,0)node[right]{$x_1$};
+\draw[axis](0,-.85)--(0,4.25)node[left]{$x_2$};
+\foreach \v in {1,2,3}{\draw[black!50] (\v,.06)--(\v,-.06)node[below]{$\v$};}
+\foreach \v in {1,2,3}{\draw[black!50] (.05,\v)--(-.05,\v)node[left]{$\v$};}
+\fill[mlblue](2,1)circle(2.5pt)node[right]{$x=(2,1)$};
+\draw[guide](2,1)--(1.2,1.4);\fill[white,draw=mlink](1.2,1.4)circle(2pt);
+\node at (.68,3.55){$s<0$};\node at (2.79,2.4){$s>0$};
+\node[anchor=west,rotate=54] at (1.08,1.83){$s=0$};
+\end{scope}
+\begin{scope}[shift={(7.0cm,0)},x=.95cm,y=.82cm]
+\node[font=\footnotesize\bfseries] at (0.50,4.0) {б) Потери как функции отступа};
+\draw[axis](-2.45,0)--(3.65,0)node[right]{$M$};
+\draw[axis](0,0)--(0,3.4)node[left]{$L(M)$};
+\foreach \v in {-2,-1,1,2,3}{\node[below]at(\v,0){$\v$};}
+\foreach \v in {1,2,3}{\node[anchor=east,fill=white,inner sep=.65pt]at(-.04,\v){$\v$};}
+\draw[trend,mlblue](-2.1,3.1)--(1,0)--(3.2,0);
+\draw[trend,mlteal,domain=-2.2:3.2,samples=60,dashed]plot(\x,{ln(1+exp(-\x))});
+\draw[trend,mlorange,dotted](-2.2,1)--(0,1);\draw[trend,mlorange,dotted](.035,0)--(3.2,0);
+\fill[mlorange](0,1)circle(1.7pt);\draw[mlorange,fill=white](0,0)circle(1.9pt);
+\draw[trend,mlblue](1.02,2.85)--(1.8,2.85)node[right]{hinge};
+\draw[trend,mlteal,dashed](1.02,2.50)--(1.8,2.50)node[right]{log};
+\draw[trend,mlorange,dotted](1.02,2.15)--(1.8,2.15)node[right]{$[M\leq0]$};
+\node[below]at(0,0){$0$};
+\end{scope}
+\end{tikzpicture}

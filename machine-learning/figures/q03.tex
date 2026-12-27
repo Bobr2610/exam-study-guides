@@ -1,0 +1,24 @@
+% ЛК1 PDF с.32–35,38: линейная модель и чувствительность квадратной ошибки к выбросу; Мюллер/Гвидо PDF с.47, рис.2.3 — диаграмма «признак–ответ». Точки и обе прямые самостоятельно рассчитаны.
+\begin{tikzpicture}[x=1.03cm,y=.26cm,mlfig]
+\begin{scope}
+\draw[axis](-.3,0)--(3.35,0)node[right]{$x$};\draw[axis](0,-.8)--(0,16.3)node[above]{$y$};
+\foreach \x in {0,1,2,3}{\node[below]at(\x,0){$\x$};}
+\foreach \v in {1,5,10,15}{\node[left]at(0,\v){$\v$};\draw[guide](0,\v)--(3.1,\v);}
+\draw[trend,mlblue,domain=0:3]plot(\x,{1+2*\x});
+\foreach \x/\y in {0/1,1/3,2/5}{\fill[mlink](\x,\y)circle(2pt);}
+\node[anchor=west,align=left,text width=3.0cm]at(.17,13){До выброса:\\$\hat y=1+2x$\\$\mathrm{SSE}=0$};
+\node[font=\bfseries\footnotesize,anchor=south]at(1.5,17.1){а) Исходные точки};
+\end{scope}
+\begin{scope}[shift={(6.25,0)}]
+\draw[axis](-.3,0)--(3.35,0)node[right]{$x$};\draw[axis](0,-.8)--(0,16.3)node[above]{$y$};
+\foreach \x in {0,1,2,3}{\node[below]at(\x,0){$\x$};}
+\foreach \v in {1,5,10,15}{\node[left]at(0,\v){$\v$};\draw[guide](0,\v)--(3.1,\v);}
+\draw[trend,mlblue,dashed,domain=0:3]plot(\x,{1+2*\x});
+\draw[trend,mlorange,domain=0:3]plot(\x,{-.6+4.4*\x});
+\foreach \x/\y in {0/1,1/3,2/5}{\fill[mlink](\x,\y)circle(2pt);}
+\draw[mlorange,line width=1pt](3,15)circle(3pt);
+\draw[arr,mlorange](2.35,15.2)--(2.85,15.05);
+\node[anchor=west,align=left,text width=2.7cm,fill=white]at(.18,12.85){С выбросом:\\$\hat y=-0{,}6+4{,}4x$};
+\node[font=\bfseries\footnotesize,anchor=south]at(1.5,17.1){б) Новый МНК};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Л 21–24: разные компоненты и те же метки в спектральных координатах; синий внутренний круг, оранжевый внешний контур. Обозначение координат после нормировки строк.
+% Л, PDF 23: кольца и спектральные координаты. Новые два кольца по 12 объектов, 2-NN-граф; два компонента связности.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=1.45cm,y=1.45cm]
+\node[font=\footnotesize\bfseries] at(0,1.52){Граф исходных объектов};
+\draw[axis](-1.27,-1.25)--(1.3,-1.25)node[right]{$x_{i1}$};
+\draw[axis](-1.27,-1.25)--(-1.27,1.26)node[above]{$x_{i2}$};
+\foreach \r/\col in {.35/mlblue,1/mlorange}{
+ \foreach \i in {0,30,...,330}{\pgfmathsetmacro\j{\i+30}\draw[\col!75] (\i:\r)--(\j:\r);}
+}
+\foreach \i in {0,30,...,330}{\fill[mlblue](\i:.35)circle(2pt);\draw[mlorange,fill=white,thick](\i:1)circle(2.1pt);}
+\end{scope}
+\draw[arr] (2.35,0)--(4.02,0);
+\node[above,align=center] at(3.15,.06){2 собственных\strut\\вектора};
+\begin{scope}[xshift=6.9cm,x=2.45cm,y=2.45cm]
+\node[font=\footnotesize\bfseries]at(.48,1.28){Новые координаты};
+\draw[axis](-.12,-.12)--(1.25,-.12)node[right]{$\widetilde U_{i1}$};
+\draw[axis](-.12,-.12)--(-.12,1.17)node[left]{$\widetilde U_{i2}$};
+\fill[mlblue] (1,0) circle(3pt);\node[above left]at(1,.03){12 точек};
+\draw[mlorange,fill=white,thick](0,1)circle(3pt);\node[right]at(.02,1){12 точек};
+\end{scope}
+\end{tikzpicture}

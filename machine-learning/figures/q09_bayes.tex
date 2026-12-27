@@ -1,0 +1,14 @@
+% Цветовая семантика v6: спам (класс 1) синий, обычные (класс 0) оранжевый, итоговая условная доля бирюзовая.
+% ЛК3 PDF с.15–16 — prior/likelihood/posterior. Самостоятельная схема дерева частот по числовому примеру q09, не исходное художественное изображение.
+\begin{tikzpicture}[mlfig]
+\node[mlnode,minimum width=2.3cm] (all) at (0,0){100 писем};
+\node[mlnode,fill=mlbluepale,draw=mlblue,minimum width=2.3cm] (spam) at (3.25,.78){20 спам};
+\node[mlnode,fill=mlorangepale,draw=mlorange,minimum width=2.3cm] (good) at (3.25,-.78){80 обычных};
+\node[mlnode,fill=mlbluepale,draw=mlblue,minimum width=2.5cm] (s) at (6.6,.78){10 с «купоном»};
+\node[mlnode,fill=mlorangepale,draw=mlorange,minimum width=2.5cm] (g) at (6.6,-.78){8 с «купоном»};
+\draw[arr,mlblue] (all.east)--(spam.west);\draw[arr,mlorange](all.east)--(good.west);
+\draw[arr,mlblue](spam.east)--node[above,fill=white,inner sep=.7pt]{$\times0{,}5$}(s.west);
+\draw[arr,mlorange](good.east)--node[below,fill=white,inner sep=.7pt]{$\times0{,}1$}(g.west);
+\node[draw=mlteal,fill=mltealpale,align=center,inner sep=5pt] (out) at (10.4,0){18 с «купоном»\\[2pt] $\mathbb P(\text{спам}\mid\text{купон})$\\$=10/18=5/9$};
+\draw[arr,mlblue](s.east)--(out.west);\draw[arr,mlorange](g.east)--(out.west);
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% Л 13–15; цвета с формой маркеров различают 2 кластера, WCSS и отмеченный локоть. Данные и числа не менялись.
+% Л, PDF 13–15: назначение/пересчёт и WCSS-локоть. Синтетический ряд {0,2,8,10}, оптимальные J=68,4,2,0.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=.60cm]
+\node[font=\footnotesize\bfseries] at (5,2.68){Пересчёт центров};
+\foreach \y in {0,1.6}{
+ \draw[axis](-.4,\y)--(10.7,\y);
+ \foreach \x in {0,2}{\fill[mlblue](\x,\y)circle(2.2pt);\node[below=1.8mm]at(\x,\y){$\x$};}
+ \foreach \x in {8,10}{\draw[mlorange,thick,fill=white](\x,\y)circle(2.2pt);\node[below=1.8mm]at(\x,\y){$\x$};}
+}
+\foreach \x/\col in {0/mlblue,8/mlorange}{\node[draw=\col,rectangle,minimum size=7.5pt,inner sep=0pt]at(\x,1.6){};}
+\foreach \a/\b/\col in {0/1/mlblue,8/9/mlorange}{\draw[arr,\col] (\a,1.30)--(\b,.27);\node[draw=\col,rectangle,minimum size=7pt,inner sep=0pt] at(\b,0){};}
+\node[anchor=west] at(-.3,2.14){начальные центры};
+\node[anchor=west] at(-.3,-.67){$\mu_1=1,\ \mu_2=9$};
+\end{scope}
+\begin{scope}[xshift=8.0cm,x=1.0cm,y=.036cm]
+\node[font=\footnotesize\bfseries] at(2.5,83){Метод локтя};
+\draw[axis](.65,0)--(4.5,0)node[right]{$K$};
+\draw[axis](.65,0)--(.65,74)node[above]{WCSS};
+\foreach \v in {20,40,60}{\draw[guide](.65,\v)--(4.2,\v);\node[left]at(.65,\v){$\v$};}
+\draw[guide,mlorange](2,0)--(2,69);
+\draw[trend,mlblue] (1,68)--(2,4)--(3,2)--(4,0);
+\foreach \x/\y in {1/68,2/4,3/2,4/0}{\fill[mlblue](\x,\y)circle(2pt);\node[below]at(\x,0){$\x$};}
+\node[above right]at(1,68){$68$};\node[above right]at(2,4){$4$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+% Общее оформление учебника; локальные команды задают структуру вопросов.
+\usepackage{studyseries}
+\input{mlfig_style}
+\setcounter{tocdepth}{1}
+% Допустимая растяжимость строк для длинных русских и английских терминов.
+\tolerance=5000\relax\setlength{\emergencystretch}{4em}
+% Титул и оглавление вместе: нет отдельной страницы с обзором тем.
+\newcommand{\mltitle}{\SeriesSubject{Машинное обучение}\SeriesRunning{Машинное обучение}
+  {\noindent\raggedright\fontsize{25}{29}\selectfont\bfseries Машинное обучение\par}
+  \vspace{1pt}{\noindent\large Подготовка к письменному экзамену\par}
+  \vspace{3pt}\hrule height .35pt\vspace{2pt}}
+% Полные формулировки в оглавлении и закладках, без редакционных названий.
+\hypersetup{bookmarksnumbered=true}
+\makeatletter
+\newcommand{\mlcontents}{\begingroup\small\setlength{\parskip}{1pt}
+  \renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.4em}}%
+  \tableofcontents\endgroup}
+\makeatother
+% Официальный вопрос — единственный заголовок; далее сразу письменный ответ.
+\newcommand{\question}[2]{\clearpage\refstepcounter{section}
+  \SeriesRunning{Вопрос #1}\addcontentsline{toc}{section}{\protect\numberline{#1}#2}
+  \thispagestyle{seriesopening}\label{q:#1}
+  {\noindent\raggedright\fontsize{14}{17}\selectfont\bfseries #1.\enspace #2\par}
+  \vspace{6pt}}
+\newcommand{\parthead}[1]{\SeriesSubheading{#1}}
+% Следующий абзац после метки примера содержит весь его исходный расчёт.
+\long\def\ex#1\par{\begin{SeriesExample}{Расчёт}#1\end{SeriesExample}}
+% Рисунок введён непосредственно в TeX: общие номер, подпись и расположение
+% совпадают с SeriesFigure, а диаграмма остаётся векторной и редактируемой.
+% Проверочная, текстовая сборка: опускает рисунки и подписи, ничего не сжимает.
+\ifdefined\mltextonly
+  \newcommand{\mlfig}[2]{}
+\else
+  \newcommand{\mlfig}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+    \input{figures/#1.tex}\captionof{figure}{#2}\end{minipage}\par\medskip}
+\fi
+% Локальный компактный ритм для формульных ответов: тот же кегль и поля.
+\newenvironment{compactanswer}{\par\linespread{1.02}\selectfont\setlength{\parskip}{2.9pt plus .4pt minus .3pt}%
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}\setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+  \setlength{\jot}{2pt}}{\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\T}{^{\mathsf T}}

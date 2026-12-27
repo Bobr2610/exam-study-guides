@@ -1,0 +1,47 @@
+% Russian study guide: the 30 topics of the official DB exam. Subject content provenance is recorded in lecture source comments, not on the printed page.
+\documentclass[11pt,a4paper]{article}
+\usepackage{studyseries}
+\usepackage{tikz}
+\input{figures}
+\newcommand{\sqlname}[1]{{\ttfamily\addfontfeatures{Mapping=}\detokenize{#1}}}
+\lstnewenvironment{DBcode}{\lstset{style=seriesSQL,upquote=true}}{}
+\newcommand{\DBtopic}[3]{\SeriesTopic{#3}\ifnum\value{section}=#1\relax\else\PackageError{dbexam}{Official topic number mismatch}{}\fi}
+\setcounter{tocdepth}{1}
+\begin{document}
+\input{hyphenation-ru}
+\SeriesTitlePage{Базы данных}{Подготовка к письменному экзамену}{Реляционная модель, SQL и транзакции в PostgreSQL}
+
+{\sloppy\setlength{\emergencystretch}{5em}\SeriesContents\par}
+\input{topics/01}
+\input{topics/02}
+\input{topics/03}
+\input{topics/04}
+\input{topics/05}
+\input{topics/06}
+\input{topics/07}
+\input{topics/08}
+\input{topics/09}
+\input{topics/10}
+\input{topics/11}
+\input{topics/12}
+\input{topics/13}
+\input{topics/14}
+\input{topics/15}
+\input{topics/16}
+\input{topics/17}
+\input{topics/18}
+\input{topics/19}
+\input{topics/20}
+\input{topics/21}
+\input{topics/22}
+\input{topics/23}
+\input{topics/24}
+\input{topics/25}
+\input{topics/26}
+\input{topics/27}
+\input{topics/28}
+\input{topics/29}
+\input{topics/30}
+\input{practice/tasks}
+\input{practice/answers}
+\end{document}

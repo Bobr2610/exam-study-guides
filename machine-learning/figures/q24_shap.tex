@@ -1,0 +1,17 @@
+% SHAP primary article Lundberg & Lee, 2017, §2–4 (additive attribution). Own exact numerical example from answer.
+% v8: единый линейный вертикальный масштаб уменьшен; значения, подписи и кегль не изменены.
+\begin{tikzpicture}[x=1.27cm,y=.095cm,mlfig]
+\draw[axis] (.35,0)--(5.65,0) node[above right]{};
+\draw[axis] (.45,0)--(.45,46) node[above]{Минуты};
+\foreach \y in {10,20,30,40}{\draw[guide](.45,\y)--(5.35,\y);\node[left]at(.45,\y){$\y$};}
+\filldraw[fill=mlorangepale,draw=mlorange,line width=.6pt](.68,0)rectangle(1.42,30);
+\filldraw[fill=mlbluepale,draw=mlblue,line width=.6pt](1.65,30)rectangle(2.35,38);
+\filldraw[fill=mlbluepale,draw=mlblue,line width=.6pt](2.65,38)rectangle(3.35,42);
+\filldraw[fill=mlorangepale,draw=mlorange,line width=.6pt](3.65,40)rectangle(4.35,42);
+\filldraw[fill=mlbluepale,draw=mlblue,line width=.6pt](4.65,0)rectangle(5.35,40);
+\draw[guide](1.42,30)--(1.65,30)(2.35,38)--(2.65,38)(3.35,42)--(3.65,42)(4.35,40)--(4.65,40);
+\node[above]at(1.05,30){$30$};\node[above,text=mlblue]at(2,38){$+8$};\node[above,text=mlblue]at(3,42){$+4$};
+\node[above,text=mlorange]at(4,42){$-2$};\node[above]at(5,40){$40$};
+\node[below]at(1.05,0){База};\node[below]at(2,0){$\phi_1$};\node[below]at(3,0){$\phi_2$};
+\node[below]at(4,0){$\phi_3$};\node[below]at(5,0){Прогноз};
+\end{tikzpicture}

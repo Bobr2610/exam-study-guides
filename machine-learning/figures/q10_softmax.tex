@@ -1,0 +1,15 @@
+% Цветовая семантика v6: три класса с различным цветом и числовой подписью; высоты неизменны.
+% ЛК3 PDF с.28 — многоклассовая softmax. Самостоятельная диаграмма по точным числам примера (ln2,0,0).
+
+\begin{tikzpicture}[x=1.65cm,y=4.4cm,mlfig]
+\draw[axis](0,0)--(4.25,0)node[right]{Класс};
+\draw[axis](0,0)--(0,.63)node[above]{$p_k$};
+\foreach \x/\y/\v/\col in {1/.5/{1/2}/mlblue,2/.25/{1/4}/mlorange,3/.25/{1/4}/mlteal}{
+\filldraw[fill=\col!24,draw=\col,line width=.6pt](\x-.25,0)rectangle(\x+.25,\y);
+\node[above]at(\x,\y){$\v$};\node[below]at(\x,0){$\x$};
+}
+\draw[guide](0,.5)--(.70,.5);\draw[guide](0,.25)--(3.35,.25);
+\node[left]at(0,.5){$0{,}5$};\node[left]at(0,.25){$0{,}25$};
+\node[anchor=west,align=left,text width=3.8cm]at(4.4,.34){Баллы: $(\ln2,0,0)$\\[2pt] Экспоненты: $(2,1,1)$\\[2pt] Сумма: $4$\\[3pt] $\boldsymbol p=(2/4,1/4,1/4)$};
+\end{tikzpicture}
+

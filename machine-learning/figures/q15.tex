@@ -1,0 +1,12 @@
+% Цветовая семантика v6: левый лист с преобладанием плюсов синий, правый с преобладанием минусов оранжевый; количества и Gini подписаны.
+% Мюллер/Гвидо PDF с.86–89, рис.2.22,2.24–2.26 — развилки, листья, разбиения. Самостоятельная схема с точными числами теста (7), №4.
+\begin{tikzpicture}[mlfig]
+\node[mlnode,minimum width=4.1cm] (root)at(0,2.25){Узел: $4+$ и $4-$ (8 объектов)\\$H=1/2$};
+\node[draw=mlink,fill=white,align=center,inner sep=4pt] (split)at(0,.99){Выбранный разрез};
+\node[mlnode,fill=mlbluepale,draw=mlblue,minimum width=4.1cm] (l)at(-3.37,-.73){Левый лист: $3+$ и $1-$\\$H_L=3/8$, $\hat p_+=3/4$};
+\node[mlnode,fill=mlorangepale,draw=mlorange,minimum width=4.1cm] (r)at(3.37,-.73){Правый лист: $1+$ и $3-$\\$H_R=3/8$, $\hat p_+=1/4$};
+\draw[arr](root.south)--(split.north);
+\draw[arr,mlblue](split.west)-|node[pos=.25,above]{да}(l.north);
+\draw[arr,mlorange](split.east)-|node[pos=.25,above]{нет}(r.north);
+\node[anchor=north]at(0,-1.52){$\Delta=1/2-(4/8)(3/8)-(4/8)(3/8)=1/8$};
+\end{tikzpicture}

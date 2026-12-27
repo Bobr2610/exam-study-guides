@@ -1,0 +1,18 @@
+% КМО ЛК 2.pdf, PDF с.13: траектория последовательных шагов к минимуму; собственная функция из примера Q=(w−3)^2, η=.1. Все точки вычислены рекурсией.
+\begin{tikzpicture}[x=1.82cm,y=.30cm,mlfig]
+\draw[axis](-.22,0)--(4.2,0)node[right]{$w$};\draw[axis](0,-.28)--(0,10.15)node[above]{$Q(w)$};
+\draw[trend,mlblue,domain=0:4,samples=70]plot(\x,{(\x-3)^2});
+\foreach \t in {0,1,2,3,4,5,6}{
+ \pgfmathsetmacro\xx{3*(1-pow(.8,\t))}\pgfmathsetmacro\yy{9*pow(.64,\t)}
+ \fill[mlink](\xx,\yy)circle(2.0pt);
+ \ifnum\t<6
+ \pgfmathsetmacro\nx{3*(1-pow(.8,\t+1))}\pgfmathsetmacro\ny{9*pow(.64,\t+1)}
+ \draw[-{Stealth[length=2mm]},mlorange,line width=.9pt,shorten <=3pt,shorten >=3pt](\xx,\yy)--(\nx,\ny);
+ \fi}
+\draw[guide](.6,0)--(.6,5.76)--(0,5.76);
+\fill[mlblue](3,0)circle(2pt);
+\node[left]at(0,9){$9$};\node[left]at(0,5.76){$5{,}76$};
+\node[below left]at(0,0){$w_0=0$};\node[below right]at(.6,0){$w_1=0{,}6$};\node[below]at(3,0){$w^*=3$};
+\node[anchor=west,align=left,text width=3.9cm]at(4.4,6){$w_{t+1}=w_t-\eta Q'(w_t)$\\$\eta=0{,}1$\\стрелки показывают\\последовательные шаги};
+\node[above right]at(.07,9){старт};\node[above right]at(3,0.2){минимум};
+\end{tikzpicture}

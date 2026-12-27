@@ -1,0 +1,14 @@
+% Müller/Guido, supplemental PDF p.284, Fig.5.7: GridSearchCV data separation. Independently redrawn compact dependency diagram.
+\begin{tikzpicture}[mlfig,x=1cm,y=.82cm]
+\tikzset{znode/.style={draw=black!70,fill=mlpale,rounded corners=1pt,align=center,font=\footnotesize\sffamily,inner sep=3pt}}
+\node[znode](data)at(0,1.4){Набор\\данных};
+\node[znode,draw=mlblue,fill=mlbluepale](train)at(2.2,1.4){Обучающая\\часть};
+\node[znode,draw=mlteal,fill=mltealpale](cv)at(4.4,1.4){CV перебор\\настроек};
+\node[znode,draw=mlteal,fill=mltealpale](best)at(6.6,1.4){Лучшие\\настройки};
+\node[znode,draw=mlblue,fill=mlbluepale](final)at(8.8,1.4){Переобучение\\на train};
+\node[znode,draw=mlorange,fill=mlorangepale](test)at(2.2,0){Тест\\не участвует};
+\node[znode,draw=mlblue,fill=mlbluepale](score)at(8.8,0){Итоговая\\оценка};
+\draw[arr](data)--(train);\draw[arr](train)--(cv);\draw[arr](cv)--(best);\draw[arr](best)--(final);
+\draw[arr](train.north)--++(0,.35)-|(final.north);
+\draw[arr,mlorange](data.south)|-(test.west);\draw[arr,mlorange](test)--(score);\draw[arr](final)--(score);
+\end{tikzpicture}

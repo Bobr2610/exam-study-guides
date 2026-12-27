@@ -1,0 +1,7 @@
+_scratch/
+*.aux
+*.log
+*.toc
+*.out
+*.xdv
+*.synctex.gz

@@ -1,0 +1,43 @@
+% OFFICIAL topic 16, syllabus p.1 (libfile_fde3_f-a9aac386342c8191a79af67f4b7a074e_d6c0903c3d1081919d8dfb82fbd50238). Content/support: L5 pp.17–31; PostgreSQL 17 CREATE FUNCTION, xfunc-volatility.; per-group provenance below (lecture IDs in tools/sources.json).
+% Q16-S001 | формулировка предоставленного списка | Официальный перечень экзамена 2026/27, физ. с. 1; тема 16: точный заголовок.
+\DBtopic{16}{Изменчивость функций и права}{Категории функций IMMUTABLE, STABLE и VOLATILE. Влияние характеристик функций на выполнение SQL-запросов. Безопасность выполнения функций и SECURITY DEFINER.}
+% D042 — Лекция 5, физ. с. 25–28; PostgreSQL 17: xfunc-volatility §36.7.
+% Q16-S002 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\textbf{Категории изменчивости --- обещание планировщику.}
+\begin{description}
+% Q16-S003 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\item[IMMUTABLE.] При одних аргументах один результат независимо от базы и изменяемых настроек.
+% Q16-S004 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\item[STABLE.] При одних аргументах один результат в пределах SQL-команды; функция может читать таблицу.
+% Q16-S005 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\item[VOLATILE.] Результат может различаться даже при одинаковых аргументах; допустимы побочные действия.
+\end{description}
+
+% D042 — Лекция 5, физ. с. 25–28; PostgreSQL 17: xfunc-volatility §36.7.
+% Q16-S006 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\textbf{Влияние на план.} Вызов \sqlname{IMMUTABLE} с константами планировщик может вычислить заранее.
+% Q16-S007 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+\sqlname{STABLE} можно вычислить один раз для поиска по индексу в пределах команды. Вызов \sqlname{VOLATILE} вычисляется каждый раз, когда нужен его результат. Функцию, которая изменяет данные, объявляют \sqlname{VOLATILE}.
+
+% Лекция 5:25–28; PG17 xfunc-volatility §36.7, cached plans. Авторский пример; VOLATILITY-BEFORE/AFTER.
+% Q16-S008 | авторская формулировка факта/объяснение по указанным опорам | Лекция 5, физ. с. 25–28; PostgreSQL 17: xfunc-volatility §36.7
+\textbf{Пример.} Сохранённый запрос читает цену товара 10.
+% Q16-S009 | авторский пример/вывод по указанному механизму; не цитата | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+При цене 550 ошибочно объявленная \sqlname{IMMUTABLE} функция чтения каталога может превратиться в константу 550.
+% Q16-S010 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание
+После изменения цены на 600 повторное использование плана всё ещё может вернуть 550.
+% Q16-S011 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 25–28 «IMMUTABLE: чистое вычисление» … «IMMUTABLE / STABLE / VOLATILE»; PG17 xfunc-volatility §36.7; VOLATILITY-BEFORE/AFTER; цена — собственное испытание; SQL-функция и снимок: PostgreSQL 17 §36.7 и §13.2.1–2. Утверждение условно, не обещает обновления снимка REPEATABLE READ.
+Для чтения цены подходит \sqlname{STABLE}: она вернёт 600, если изменение уже видно в снимке вызывающего запроса.
+
+% D043 — Лекция 5, физ. с. 29–31; PostgreSQL 17: sql-createfunction, Writing SECURITY DEFINER Functions Safely.
+% Q16-S012 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 29–31 «SECURITY INVOKER: права того, кто вызвал» … «Настраиваем право EXECUTE для функции»; PG17 sql-createfunction §Writing SECURITY DEFINER Functions Safely; нормативная рекомендация, не испытание эксплуатации
+\textbf{Права.} \sqlname{SECURITY INVOKER} выполняет функцию с правами вызывающего; \sqlname{SECURITY DEFINER} --- с правами владельца.
+% Q16-S013 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 29–31 «SECURITY INVOKER: права того, кто вызвал» … «Настраиваем право EXECUTE для функции»; PG17 sql-createfunction §Writing SECURITY DEFINER Functions Safely; нормативная рекомендация, не испытание эксплуатации
+Во втором случае выполняйте только нужное действие с минимальными правами владельца.
+% Q16-S014 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 29–31 «SECURITY INVOKER: права того, кто вызвал» … «Настраиваем право EXECUTE для функции»; PG17 sql-createfunction §Writing SECURITY DEFINER Functions Safely; нормативная рекомендация, не испытание эксплуатации
+В \sqlname{search_path} оставляйте доверенные схемы и \emph{явно} указывайте \sqlname{pg_temp} последней: без этого временная схема может оказаться первой при поиске таблиц и типов.
+
+% Q16-S015 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 29–31 «SECURITY INVOKER: права того, кто вызвал» … «Настраиваем право EXECUTE для функции»; PG17 sql-createfunction §Writing SECURITY DEFINER Functions Safely; нормативная рекомендация, не испытание эксплуатации
+Ограничивайте \sqlname{EXECUTE} нужными ролями, в том числе снимайте доступ \sqlname{PUBLIC}, если он выдан по умолчанию.
+% Q16-S016 | авторская формулировка факта/объяснение по указанным опорам | Л5, физ. с. 29–31 «SECURITY INVOKER: права того, кто вызвал» … «Настраиваем право EXECUTE для функции»; PG17 sql-createfunction §Writing SECURITY DEFINER Functions Safely; нормативная рекомендация, не испытание эксплуатации
+Настройку прав на новую функцию выполняют в той же транзакции, что её создание.

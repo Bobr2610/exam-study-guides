@@ -1,0 +1,14 @@
+% Самостоятельный векторный график; значения следуют из формул и примера текущего вопроса.
+
+\begin{tikzpicture}[x=1.03cm,y=.31cm,mlfig]
+\draw[axis](0,0)--(6.6,0)node[right]{$t$};\draw[axis](0,0)--(0,10.05)node[above]{$Q(w_t)$};
+\foreach \n in {1,2,3,4,5,6}{\node[below]at(\n,0){$\n$};}
+\foreach \y in {3,6,9}{\node[left]at(0,\y){$\y$};}
+\draw[trend] plot coordinates{(0,9)(1,5.76)(2,3.6864)(3,2.3593)(4,1.51)(5,.9664)(6,.6185)};
+\draw[trend,mlorange,dashed] plot coordinates{(0,9)(1,2.25)(2,.5625)(3,.140625)(4,.035156)(5,.00879)(6,.0022)};
+\foreach \x/\y in {0/9,1/5.76,2/3.6864,3/2.3593,4/1.51,5/.9664,6/.6185}{\fill[mlink](\x,\y)circle(1.7pt);}
+\foreach \x/\y in {1/2.25,2/.5625,3/.140625,4/.035156,5/.00879,6/.0022}{\draw[fill=white,mlorange](\x,\y)circle(1.35pt);}
+\draw[trend](3.4,8.5)--(4.2,8.5) node[right]{$\eta=0{,}1$};
+\draw[trend,mlorange,dashed](3.4,7.3)--(4.2,7.3)node[right]{$\eta=0{,}25$};
+\end{tikzpicture}
+

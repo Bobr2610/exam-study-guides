@@ -1,0 +1,31 @@
+% LightGBM Features, Leaf-wise (Best-first) Tree Growth; CatBoost primary article section 5 (oblivious trees). Own comparison, not artwork.
+\begin{tikzpicture}[mlfig,x=1cm,y=.78cm]
+\tikzset{branch/.style={circle,draw=black!75,fill=white,inner sep=1.5pt,minimum size=4pt,line width=.6pt},
+newbranch/.style={branch,fill=black!70},link/.style={black!65,line width=.6pt}}
+\foreach \shift/\title in {0/По уровням,4.4/По листьям,8.8/Симметрично}{
+  \begin{scope}[xshift=\shift cm]
+  \node[font=\footnotesize\bfseries] at (0,2.55){\title};
+  \node[branch] (a)at(0,1.9){};
+  \node[branch] (b)at(-.8,1.1){};
+  \node[branch] (c)at(.8,1.1){};
+  \draw[link](a)--(b)(a)--(c);
+  \ifdim\shift pt=4.4pt
+   \node[above left,font=\scriptsize]at(b){7};
+   \node[above right,font=\scriptsize]at(c){3};
+   \foreach \x in {-1.18,-.42}{\node[newbranch,draw=mlblue,fill=mlblue] (d)at(\x,.25){};\draw[link,mlblue](b)--(d);}
+  \else
+   \ifdim\shift pt=8.8pt \colorlet{growthcolor}{mlteal}\else\colorlet{growthcolor}{mlorange}\fi
+   \foreach \p/\x in {b/-1.18,b/-.42,c/.42,c/1.18}{\node[newbranch,draw=growthcolor,fill=growthcolor](d)at(\x,.25){};\draw[link,growthcolor](\p)--(d);}
+   \ifdim\shift pt=8.8pt
+    \node[font=\scriptsize]at(0,2.18){$x_1>5$};
+    \node[font=\scriptsize]at(0,1.1){$x_2>2$};
+   \else
+    \node[font=\scriptsize]at(0,1.1){уровень};
+   \fi
+  \fi
+  \end{scope}
+}
+\node[font=\scriptsize,align=center]at(0,-.20){Кандидаты уровня};
+\node[font=\scriptsize,align=center]at(4.4,-.20){Лучший gain $=7$};
+\node[font=\scriptsize,align=center]at(8.8,-.20){Одинаковый критерий};
+\end{tikzpicture}

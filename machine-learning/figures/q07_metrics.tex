@@ -1,0 +1,20 @@
+% Цветовая семантика v6: TP — синий, FP — оранжевый, FN — фиолетовый; подписи сохраняют смысл без цвета.
+% ЛК4 PDF с.4,7–8: матрица ошибок и наглядное различие знаменателей precision/recall. Новый рисунок по точным числам теста (7), №8, без копирования изображения лекции.
+\begin{tikzpicture}[mlfig]
+\node[font=\footnotesize\bfseries] at (0,1.02) {Матрица ошибок};
+\node at (0,-.08) {$\begin{array}{c|cc}&\hat y=1&\hat y=0\\\hline y=1&TP&FN\\ y=0&FP&TN\end{array}$};
+\begin{scope}[shift={(2.2cm,0)},x=.135cm,y=.56cm]
+\node[anchor=west,font=\footnotesize\bfseries] at (0,1.46) {Precision: из предсказанных плюсов};
+\fill[mlbluepale] (0,.4) rectangle (30,1);
+\fill[mlorange] (30,.4) rectangle (40,1);
+\draw[black!70] (0,.4) rectangle (40,1);
+\node at (15,.70) {$TP=30$};\node[white] at (35,.70) {$FP=10$};
+\node[anchor=west] at (42,.70) {$30/40=0{,}75$};
+\node[anchor=west,font=\footnotesize\bfseries] at (0,-.08) {Recall: из истинных плюсов};
+\fill[mlbluepale] (0,-1.15) rectangle (30,-.55);
+\fill[mlpurple] (30,-1.15) rectangle (50,-.55);
+\draw[black!70] (0,-1.15) rectangle (50,-.55);
+\node at (15,-.85) {$TP=30$};\node[white] at (40,-.85) {$FN=20$};
+\node[anchor=west] at (52,-.85) {$30/50=0{,}60$};
+\end{scope}
+\end{tikzpicture}

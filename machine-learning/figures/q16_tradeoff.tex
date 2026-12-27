@@ -1,0 +1,15 @@
+% КМО ЛК 7-8.pdf, PDF с.17: оси сложности/ошибки и три качественные кривые. Здесь собственные точные аналитические функции; не воспроизведение чужих данных.
+
+\begin{tikzpicture}[x=.95cm,y=.31cm,mlfig]
+\draw[axis] (0,0)--(6.7,0)node[right]{Сложность $c$};
+\draw[axis](0,0)--(0,10.65)node[above]{Ошибка};
+\foreach \x in {1,2,3,4,5,6}{\node[below]at(\x,0){$\x$};}
+\foreach \y in {2,4,6,8,10}{\node[left]at(0,\y){$\y$};}
+\draw[trend,mlblue,domain=0:6,samples=40]plot(\x,{9/(1+\x)+\x+1});
+\draw[trend,mlorange,dashed,domain=0:6,samples=40]plot(\x,{9/(1+\x)});
+\draw[trend,mlteal,dotted](0,0)--(6,6);
+\draw[guide](0,1)--(6.1,1);\node[above right]at(6,1){шум};
+\draw[guide](2,0)--(2,6);\fill[mlblue](2,6) circle(2.1pt);\node[above right,align=left,fill=white,inner sep=1pt]at(2,6){минимум $(2,6)$};
+\node[right,text=mlblue]at(6,8.2857){сумма};\node[right,text=mlteal]at(6,6){разброс};\node[above right,text=mlorange]at(3.5,2){кв. смещения};
+\end{tikzpicture}
+

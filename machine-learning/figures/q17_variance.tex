@@ -1,0 +1,29 @@
+% ЛК 7-8.pdf, PDF с.25–26: бутстрэп и среднее; с.28: дисперсия и ковариация. Исходная геометрия, числа собственные.
+\begin{tikzpicture}[mlfig]
+\begin{scope}[x=1cm,y=1cm]
+\tikzset{bnode/.style={draw=black!70,fill=mlpale,rounded corners=1pt,align=center,inner sep=3pt,font=\scriptsize\sffamily}}
+\node[bnode] (d) at (2.1,2.7){Исходная выборка\\$(x_1,x_2,x_3)$};
+\node[bnode,draw=mlblue,fill=mlbluepale] (s1) at (.95,1.8){$(x_1,x_1,x_3)$};
+\node[bnode,draw=mlteal,fill=mltealpale] (s2) at (3.3,1.8){$(x_2,x_3,x_2)$};
+\node[bnode,draw=mlblue,fill=mlbluepale] (b1) at (.95,.9){$b_1(x)$};
+\node[bnode,draw=mlteal,fill=mltealpale] (b2) at (3.3,.9){$b_2(x)$};
+\node[bnode,draw=mlblue,fill=mlbluepale] (r) at (2.1,0){$(b_1(x)+b_2(x))/2$};
+\draw[arr,mlblue](d)--(s1);\draw[arr,mlteal](d)--(s2);\draw[arr,mlblue](s1)--(b1);\draw[arr,mlteal](s2)--(b2);
+\draw[arr,mlblue](b1)--(r);\draw[arr,mlteal](b2)--(r);
+\node[rotate=90,font=\scriptsize]at(-.04,1.8){бутстрэп}; 
+\node[font=\scriptsize]at(2.1,.9){обучаем};
+\end{scope}
+\begin{scope}[xshift=6.15cm,y=.27cm,x=.46cm]
+\draw[axis](0,0)--(13,0)node[below]{$B$};
+\draw[axis](0,0)--(0,10.4)node[above]{$\mathrm{Var}(f(x))$};
+\foreach \x in {1,4,8,12}{\node[below]at(\x,0){$\x$};}
+\foreach \y in {3,6,9}{\draw[black!14](0,\y)--(12,\y);\node[left]at(0,\y){$\y$};}
+\draw[trend,mlorange,dotted](1,9)--(12,9)node[right]{$\rho=1$};
+\draw[trend,mlblue,domain=1:12,samples=60]plot(\x,{3+6/\x})node[right]{$\rho=1/3$};
+\draw[trend,mlteal,dashed,domain=1:12,samples=60]plot(\x,{9/\x})node[above right]{$\rho=0$};
+\draw[guide](0,3)--(12,3);
+\draw[guide](4,0)--(4,4.5);
+\fill[mlblue](4,4.5)circle(1.7pt);\fill[mlteal](4,2.25)circle(1.7pt);
+\node[above right]at(4,4.5){$4{,}5$};\node[right]at(4.5,2.25){$2{,}25$};
+\end{scope}
+\end{tikzpicture}

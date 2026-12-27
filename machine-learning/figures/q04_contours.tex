@@ -1,0 +1,22 @@
+% ЛК2 PDF с.11–13 (антиградиент ортогонален линиям уровня), с.19 (ландшафт); показанная двумерная функция и пути синтетические. η=.18, точки рассчитаны рекурсиями x_t=(-.62)^t, y_t=1.2(.82)^t; после замены u=(3x,y) обе координаты множатся на .82.
+\begin{tikzpicture}[mlfig,x=.83cm,y=.72cm]
+\begin{scope}[shift={(0,0)}]
+\draw[axis](-1.55,0)--(1.55,0)node[right]{$w_1$};
+\draw[axis](0,-3.65)--(0,3.95)node[above]{$w_2$};
+\foreach \a in {.5,.9,1.2}{\draw[mlblue,line width=.5pt](0,0)ellipse({\a} and {3*\a});}
+\draw[trend,mlorange,-{Stealth[length=2mm]}](1,1.2)--(-.62,.984)--(.3844,.80688)--(-.238328,.661642)--(.147763,.542546)--(-.091613,.444888)--(.0568,.364809);
+\foreach \x/\y in {1/1.2,-.62/.984,.3844/.80688,-.2383/.661642,.14776/.542546,-.09161/.444888}{\fill[mlorange](\x,\y)circle(1.35pt);}
+\node[above right]at(1,1.2){старт};
+\node[below left]at(0,0){$0$};
+\node[anchor=north,align=center,text width=4.2cm]at(0,-3.85){$Q=(9w_1^2+w_2^2)/2$\\а) разные масштабы: зигзаг};
+\end{scope}
+\begin{scope}[shift={(7.4,0)},x=.62cm,y=.62cm]
+\draw[axis](-3.7,0)--(3.95,0)node[right]{$u_1$};
+\draw[axis](0,-3.65)--(0,3.95)node[above]{$u_2$};
+\foreach \a in {1.5,2.7,3.6}{\draw[mlblue,line width=.5pt](0,0)circle(\a);}
+\draw[trend,mlorange,-{Stealth[length=2mm]}](3,1.2)--(2.46,.984)--(2.0172,.80688)--(1.6541,.66164)--(1.3564,.54255)--(1.1123,.44489)--(.9121,.36481);
+\foreach \x/\y in {3/1.2,2.46/.984,2.0172/.80688,1.6541/.66164,1.3564/.54255,1.1123/.44489}{\fill[mlorange](\x,\y)circle(1.35pt);}
+\node[above right]at(3,1.2){старт};\node[below left]at(0,0){$0$};
+\node[anchor=north,align=center,text width=5.0cm]at(0,-4.45){$u_1=3w_1,\ u_2=w_2$\\$Q=(u_1^2+u_2^2)/2$\\б) сопоставимые масштабы};
+\end{scope}
+\end{tikzpicture}

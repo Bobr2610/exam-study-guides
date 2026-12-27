@@ -1,0 +1,25 @@
+% Предметные макрокоманды независимого конспекта.
+\usepackage{studyseries}
+% Обложка криптографии содержит более полный словарь, чем другие независимые предметы.
+\renewcommand{\SeriesTitlePage}[3]{\SeriesSubject{#1}\thispagestyle{empty}
+\vspace*{13mm}{\noindent\raggedright\fontsize{29}{32}\selectfont\bfseries #1\par}
+\vspace{3mm}{\Large #2\par}
+\vspace{2mm}{\large #3\par}
+\vspace{5mm}\hrule height .35pt\vspace{2mm}}
+% Редакторская настройка v7: больше воздуха между логически разными абзацами, без жёстких внутритематических переходов.
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+% Источник формулировок: 2627 МАИ Б3 ОК темы.pdf, физ. с.1.
+% #1 — номер, #2 — точное сокращение для оглавления, #3 — весь официальный пункт.
+% Единственный видимый заголовок — полный пункт, без отдельной справки/тизера.
+\newcommand{\topic}[3]{\clearpage\refstepcounter{section}\label{t:#1}\SeriesRunning{Тема \thesection}
+\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}\thispagestyle{seriesopening}
+{\noindent\raggedright\fontsize{12.2}{14.8}\selectfont\bfseries\hangindent=1.4em\hangafter=1
+\thesection.\enspace#3\par}\vspace{7pt}}
+\newcommand{\parthead}[1]{\SeriesSection{#1}}
+% Векторные источники: Understending_Cryptography(7).pdf, конкретные страницы и области в figures/vector_reconstruction.json.
+\newcommand{\studyfig}[3]{\SeriesFigure{figures/#1.pdf}{#2}{#3}}
+\newcommand{\pt}[1]{\textbf{#1}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\xor}{\mathbin{\oplus}}\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\GF}{\operatorname{GF}}\newcommand{\hex}[1]{\mathtt{#1}}

@@ -1,0 +1,21 @@
+% Цветовая семантика v6: оранжевый CV-проверочный блок, светло-синие обучающие; маркировка CV и яркость различают роли.
+% Мюллер/Гвидо PDF с.269, рис.5.1 (схема k-fold); с.272–273, рис.5.2 (стратификация). Новая таблица 5 folds по примеру q14 с 100 объектами и 10 положительными.
+\begin{tikzpicture}[x=1.33cm,y=.55cm,mlfig]
+\node[font=\footnotesize\bfseries]at(2.5,1.02){Пять непересекающихся фолдов};
+\foreach \j in {1,...,5}{\node[above]at(\j-.5,.2){\j};}
+\foreach \i in {1,...,5}{
+ \node[anchor=east]at(-.08,-\i+.5){Шаг \i};
+ \foreach \j in {1,...,5}{
+  \ifnum\i=\j
+   \fill[mlorange](\j-1,-\i)rectangle(\j,-\i+1);
+   \node[white]at(\j-.5,-\i+.5){CV};
+  \else
+   \fill[mlbluepale](\j-1,-\i)rectangle(\j,-\i+1);
+  \fi
+  \draw[white,line width=1.2pt](\j-1,-\i)rectangle(\j,-\i+1);
+ }
+}
+\node[anchor=west,text width=4.3cm,align=left]at(5.5,-1.82){Одна строка~--- одно обучение.\\[3pt]
+Оранжевый блок CV: 20 проверочных объектов.\\ Светло-синие: 80 обучающих.\\[3pt]
+Каждый фолд проверяется ровно один раз.};
+\end{tikzpicture}

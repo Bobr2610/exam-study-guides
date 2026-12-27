@@ -1,0 +1,32 @@
+% OFFICIAL topic 12, syllabus p.1 (libfile_fde3_f-a9aac386342c8191a79af67f4b7a074e_d6c0903c3d1081919d8dfb82fbd50238). Content/support: L4 pp.20–36.; per-group provenance below (lecture IDs in tools/sources.json).
+% Q12-S001 | формулировка предоставленного списка | Официальный перечень экзамена 2026/27, физ. с. 1; тема 12: точный заголовок.
+\DBtopic{12}{Обычные и материализованные представления}{Представления и материализованные представления. Особенности хранения и обновления данных, преимущества, ограничения и критерии выбора.}
+% D033 — Лекция 4, физ. с. 20–27,31–36; PostgreSQL 17: sql-refreshmaterializedview; T38–39. Txx — номера контрольных тестов в независимом отчёте; повторная проверка ниже в tools/verify.mjs.
+% Q12-S002 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks
+\textbf{VIEW} хранит определение запроса; его использование читает текущие данные в рамках правил видимости.
+
+% Q12-S003 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks
+\textbf{MATERIALIZED VIEW} хранит результат; изменение таблиц не обновит его само.
+% Q12-S004 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks
+\sqlname{REFRESH MATERIALIZED VIEW} пересчитает результат.
+
+% Q12-S005 | авторская формулировка факта/объяснение по указанным опорам | Лекция 4, физ. с. 20–27,31–36; PostgreSQL 17: sql-refreshmaterializedview; T38–39
+\sqlname{CONCURRENTLY} позволяет читать во время обновления.
+% Q12-S006 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks | Л4, физ. с. 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-refreshmaterializedview; собственный сценарий выбора
+Условия: представление должно быть уже заполнено; нужен подходящий уникальный индекс по столбцам без предиката, покрывающий все строки.
+
+% D034 — Лекция 4, физ. с. 24,28–36; PostgreSQL 17: sql-refreshmaterializedview,sql-createview.
+% Q12-S007 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks
+\textbf{Достоинства и ограничения.} Простой \sqlname{VIEW} бывает обновляемым; агрегатный отчёт не превращается автоматически в обновляемую таблицу.
+% Q12-S008 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks | Л4, физ. с. 29 «WITH CHECK OPTION: правило для обновления»; PG17 sql-createview CHECK OPTION
+\sqlname{WITH CHECK OPTION} у обновляемого представления удерживает изменённую через него строку внутри его фильтра.
+
+% D034 — Лекция 4, физ. с. 24,28–36; PostgreSQL 17: sql-refreshmaterializedview,sql-createview.
+% Q12-S009 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks
+Если нужен всегда свежий список активных клиентов и вычисление недорого, выбираем обычное представление.
+% Q12-S010 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks | Л4, физ. с. 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-refreshmaterializedview; собственный сценарий выбора
+Для тяжёлой ночной сводки допустима вчерашняя цифра, поэтому уместно материализованное представление с расписанием обновления.
+% Q12-S011 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-refreshmaterializedview; собственный сценарий выбора
+Оно тратит место и время на пересчёт, зато повторное чтение может использовать собственный индекс.
+% Q12-S012 | авторская формулировка факта/объяснение по указанным опорам | Л4, физ. с. 20–29 «Зачем нужен VIEW?» … «WITH CHECK OPTION: правило для обновления», 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-createview, sql-refreshmaterializedview; VIEW/MV checks | Л4, физ. с. 31–36 «MATERIALIZED VIEW» … «VIEW или MATERIALIZED VIEW?»; PG17 sql-refreshmaterializedview; собственный сценарий выбора
+Если после обновления MV исходные данные не изменились, оба отчёта могут совпадать.

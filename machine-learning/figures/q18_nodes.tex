@@ -1,0 +1,10 @@
+% КМО ЛК 7-8.pdf, PDF с.30–31: выбор нового случайного набора признаков в каждой вершине; собственный компактный пример.
+\begin{tikzpicture}[mlfig,x=1cm,y=.85cm]
+\tikzset{treebox/.style={draw=black!75,rounded corners=1pt,fill=mlpale,align=center,font=\footnotesize\sffamily,inner sep=4pt}}
+\node[treebox,fill=mlbluepale,draw=mlblue] (a) at (0,1.6){Корень: набор $\{x_1,x_3\}$\\лучший разрез $x_1\le \tau_1$};
+\node[treebox,fill=mltealpale,draw=mlteal] (b) at (-3.15,0){Новый набор $\{x_2,x_4\}$\\разрез $x_4\le \tau_2$};
+\node[treebox,fill=mlorangepale,draw=mlorange] (c) at (3.15,0){Новый набор $\{x_1,x_2\}$\\разрез $x_2\le \tau_3$};
+\draw[arr,mlteal](a)--node[left,near start,font=\scriptsize]{да}(b);
+\draw[arr,mlorange](a)--node[right,near start,font=\scriptsize]{нет}(c);
+\foreach \P/\side in {b/-1,b/1,c/-1,c/1}{\draw[black!65,thin](\P.south)--++(\side*.5,-.35);}
+\end{tikzpicture}
