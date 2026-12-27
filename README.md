@@ -12,10 +12,3 @@
 xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
-
-Для МЛ без рисунков:
-
-```sh
-xelatex -halt-on-error -jobname=main-text '\def\mltextonly{1}\input{main.tex}'
-xelatex -halt-on-error -jobname=main-text '\def\mltextonly{1}\input{main.tex}'
-```
